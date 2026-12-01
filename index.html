@@ -2,8 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6D1F2D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gestão C&amp;S">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
 <title>Painel Financeiro · Canella &amp; Santos</title>
 <style>
 :root{--vinho:#6D1F2D;--vinho2:#8A3443;--dourado:#C9A46A;--dourado2:#EADFC9;--petroleo:#0E4F5C;
@@ -38,7 +45,7 @@ header .logo{height:46px;display:block;filter:drop-shadow(0 2px 4px rgba(109,31,
 header .sep{width:1px;height:34px;background:var(--linha)}
 header .tit{flex:1;min-width:0}
 header .tit b{font-family:Georgia,serif;font-weight:normal;font-size:19px;color:var(--vinho);display:block;line-height:1.15}
-header .tit span{font-size:12px;color:var(--suave)}
+header .tit>span{font-size:12px;color:var(--suave)}
 .btn{background:#fff;color:var(--vinho);border:1px solid var(--linha);border-radius:9px;padding:7px 12px;font-size:13px;cursor:pointer;transition:all .15s}
 .btn:hover{border-color:var(--dourado);background:#FBF7F0}
 .linha-tempo{max-width:1360px;margin:0 auto;padding:6px 26px 10px;display:flex;gap:6px;align-items:center;overflow-x:auto}
@@ -137,10 +144,87 @@ details.dre[open] summary .seta{transform:rotate(90deg)}
 #modal .topo small{color:var(--suave)}
 #modal .corpo{padding:12px 22px 20px}
 #modal .x{border:0;background:var(--fundo);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--suave);flex:none}
+#modal .acoes{display:flex;gap:8px;flex:none}
+#modal .x.exp{font-size:15px}
+#modal.grande .caixa{width:min(1180px,96vw);max-height:94vh}
+#modal .busca{width:100%;padding:9px 12px;border:1px solid var(--linha);border-radius:9px;font-size:13.5px;margin:6px 0 4px;outline:none}
+#modal .busca:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(201,164,106,.18)}
+.mais{margin-top:6px;border:1px dashed var(--dourado);background:#FBF7F0;color:var(--vinho);border-radius:9px;padding:7px 12px;font-size:12.5px;cursor:pointer;width:100%}
+.mais:hover{background:#F6EFE3}
+#modal .alca{display:none}
 #modal h4{margin:16px 0 4px;font-size:13px;color:var(--vinho);display:flex;justify-content:space-between;gap:10px;font-family:inherit;font-weight:600}
 footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);font-size:12px}
 @media (max-width:1150px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g2b,.g3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
-@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}header .tit span,header .sep{display:none}header .logo{height:36px}.hero h1{font-size:27px}main,header .in,.linha-tempo{padding-left:14px;padding-right:14px}.dica-clique{display:none}}
+/* barra inferior (só celular) */
+#nav{display:none}
+.so-cel{display:none}
+@media (max-width:640px){
+ body{background:#F3EFE8;-webkit-tap-highlight-color:transparent}
+ header{background:linear-gradient(180deg,#5a1825,#6D1F2D);box-shadow:0 4px 14px rgba(60,20,30,.25);padding-top:env(safe-area-inset-top)}
+ header .in{padding:8px 14px 2px;gap:10px}
+ header .logo{height:30px;background:#fff;border-radius:7px;padding:3px 5px;box-sizing:content-box;filter:none}
+ header .sep,header .tit>span{display:none}
+ header .tit b{color:#fff;font-size:16px}
+ header .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;padding:5px 10px;font-size:12px}
+ .linha-tempo{padding:6px 14px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .linha-tempo::-webkit-scrollbar{display:none}
+ .linha-tempo .tri{color:rgba(255,255,255,.6)}
+ .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;scroll-snap-align:center;padding:6px 14px}
+ .chip.on{background:#fff;color:var(--vinho);border-color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+ .chip:hover{transform:none;color:#fff}.chip.on:hover{color:var(--vinho)}
+ header .filete{display:none}
+ main{padding:14px 12px 96px}
+ .hero{grid-template-columns:1fr;gap:12px;margin:2px 0 12px}
+ .hero h1{font-size:26px}
+ .hero .leitura{font-size:14px;line-height:1.5}
+ .saude{padding:10px 14px;border-radius:16px}
+ .saude .nota{font-size:24px}
+ .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -12px 14px;padding:2px 12px 6px;scrollbar-width:none}
+ .kpis::-webkit-scrollbar{display:none}
+ .kpi{flex:0 0 46%;scroll-snap-align:start;border-radius:18px;padding:12px 13px 6px}
+ .kpi .val{font-size:22px}
+ .kpi .ver{display:none}
+ .grid{gap:12px;margin-bottom:12px}
+ .g2,.g2b,.g3{grid-template-columns:1fr}
+ .card{border-radius:18px;padding:14px 14px 12px;box-shadow:0 1px 2px rgba(60,30,20,.05),0 6px 18px rgba(60,30,20,.07)}
+ .card h2{font-size:17px}
+ .cab{flex-wrap:wrap}
+ .dica-clique{display:none}
+ .semaforo{grid-template-columns:1fr}
+ table{font-size:12.5px}
+ td,th{padding:7px 6px}
+ #tri-tab th:last-child,#tri-tab td:last-child{display:none}
+ details.dre summary small{display:none!important}
+ footer{padding:0 14px 100px}
+ #tip{max-width:240px}
+ #modal{place-items:end center}
+ #modal .caixa,#modal.grande .caixa{width:100vw;max-height:92vh;border-radius:22px 22px 0 0;animation:folha .32s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+ @keyframes folha{from{transform:translateY(100%)}}
+ #modal .alca{display:block;width:42px;height:5px;border-radius:3px;background:#D9D1C6;margin:8px auto 0}
+ #modal .topo{padding:10px 16px 8px}
+ #modal .corpo{padding:8px 16px 20px}
+ #modal .x.exp{display:none}
+ #modal .caixa{max-width:100vw;overflow-x:hidden}
+ #modal table{table-layout:fixed}
+ #modal td:first-child{white-space:normal;word-break:break-word}
+ #modal td:nth-child(2){width:44px!important}
+ #modal td:nth-child(3){width:92px!important}
+ #modal h4{flex-wrap:wrap;gap:2px 10px}
+ #modal h4 span:last-child{font-weight:500;color:var(--suave)}
+ #modal h3{font-size:19px}
+ #nav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(233,226,216,.9);border-radius:20px;box-shadow:0 10px 30px rgba(60,30,20,.18);padding:6px 4px}
+ #nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--fraco);text-decoration:none;padding:4px 0;border-radius:14px;transition:color .2s,background .2s}
+ #nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #nav a.on{color:var(--vinho);background:#F6EFE3}
+ .secao{scroll-margin-top:118px}
+ .so-pc{display:none}.so-cel{display:inline}
+ header .tit b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ td:not(:first-child){white-space:nowrap}
+ #dividas th:nth-child(2),#dividas td:nth-child(2){display:none}
+ #dividas td:nth-child(3){min-width:0!important;white-space:normal;font-size:11.5px}
+ html,body{overflow-x:hidden}
+ .kpis{scroll-padding-left:12px}
+}
 @media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.kpi{opacity:1}}
 @media print{header{position:static}#sair,.linha-tempo{display:none}}
 </style>
@@ -163,21 +247,21 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);fon
   <div class="in">
     <img class="logo" src="logo.png" alt="Canella &amp; Santos">
     <div class="sep"></div>
-    <div class="tit"><b>Painel Financeiro da Gestão</b><span id="fonte"></span></div>
+    <div class="tit"><b>Painel Financeiro<span class="so-pc"> da Gestão</span></b><span id="fonte"></span></div>
     <button class="btn" id="sair" title="Sair e bloquear">Sair</button>
   </div>
   <nav class="linha-tempo" id="tempo" aria-label="Mês de referência"></nav>
   <div class="filete"></div>
 </header>
 <main>
-  <div class="hero">
+  <div class="hero secao" id="s-resumo">
     <div><h1 id="titulo"></h1><div class="leitura" id="leitura"></div></div>
     <div class="saude" id="saude"></div>
   </div>
   <section class="kpis" id="kpis"></section>
 
-  <div class="grid g2">
-    <div class="card"><div class="cab"><div><h2>Evolução mensal</h2><small>Receita líquida, custos operacionais e lucro · passe o mouse; clique num mês para abri-lo</small></div></div>
+  <div class="grid g2 secao" id="s-resultado">
+    <div class="card"><div class="cab"><div><h2>Evolução mensal</h2><small>Receita líquida, custos operacionais e lucro · <span class="so-pc">passe o mouse; clique num mês para abri-lo</span><span class="so-cel">toque num mês para ver; toque de novo para abri-lo</span></small></div></div>
       <div id="evolucao"></div>
       <div class="legenda"><span><i style="background:var(--cv)"></i>Receita líquida</span><span><i style="background:var(--cd)"></i>Custos (variáveis, pessoal e estrutura)</span><span><i class="l" style="background:var(--cp)"></i>Lucro do mês</span></div>
     </div>
@@ -195,7 +279,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);fon
     </div>
   </div>
 
-  <div class="grid g2b">
+  <div class="grid g2b secao" id="s-custos">
     <div class="card"><div class="cab"><div><h2>Para onde vai o dinheiro</h2><small id="custos-sub"></small></div><span class="dica-clique">clique numa linha ↗</span></div><div id="custos"></div></div>
     <div class="card"><div class="cab"><div><h2>Recebimento dos honorários</h2><small>De cada R$ 100 faturados no mês: quanto entrou no mês, depois, e quanto segue em aberto (% no topo)</small></div></div>
       <div id="regua"></div>
@@ -203,7 +287,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);fon
     </div>
   </div>
 
-  <div class="grid g2b">
+  <div class="grid g2b secao" id="s-socios">
     <div class="card"><div class="cab"><div><h2>Sócios e dívidas</h2><small>O que saiu depois do lucro, comparado ao lucro do mês</small></div></div>
       <div id="socios"></div>
       <div class="legenda"><span><i style="background:var(--cv)"></i>Distribuição de lucros</span><span><i style="background:var(--cd)"></i>Cartões e contas pessoais</span><span><i style="background:var(--cp)"></i>Parcelas de dívidas</span><span><i class="l" style="background:var(--texto)"></i>Lucro do mês</span></div>
@@ -218,15 +302,22 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);fon
     <div class="card"><div class="cab"><div><h2>Pontos de atenção</h2><small>O que a diretoria deve olhar ou confirmar</small></div></div><ul class="lista" id="atencao"></ul></div>
   </div>
 
-  <details class="card dre" id="dre-box">
+  <details class="card dre secao" id="dre-box">
     <summary><div><h2 style="display:inline">DRE gerencial mês a mês</h2> <small style="color:var(--suave);margin-left:8px">todos os números do painel em tabela</small></div><span class="seta">›</span></summary>
     <div class="rolagem"><table id="dre-tab"></table></div>
   </details>
 </main>
 <footer id="rodape"></footer>
+<nav id="nav" aria-label="Seções">
+  <a href="#s-resumo" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Resumo</a>
+  <a href="#s-resultado"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resultado</a>
+  <a href="#s-custos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1-3 2.3 1.2 1.9 3 2.2 3 1 3 2.4-1.3 2.6-3 2.6-3-1.1-3-2.5"/></svg>Custos</a>
+  <a href="#s-socios"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.8-.3 5 1.3 5.5 4.4"/></svg>Sócios</a>
+  <a href="#dre-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M3 14.5h18"/></svg>Tabela</a>
+</nav>
 </div>
 <div id="tip"></div>
-<div id="modal" hidden><div class="caixa"><div class="topo"><div><h3 id="m-tit"></h3><small id="m-sub"></small></div><button class="x" id="m-x" aria-label="Fechar">×</button></div><div class="corpo" id="m-corpo"></div></div></div>
+<div id="modal" hidden><div class="caixa"><div class="alca"></div><div class="topo"><div><h3 id="m-tit"></h3><small id="m-sub"></small></div><div class="acoes"><button class="x exp" id="m-exp" title="Expandir / reduzir a janela" aria-label="Expandir">⤢</button><button class="x" id="m-x" aria-label="Fechar">×</button></div></div><div class="corpo" id="m-corpo"></div></div></div>
 
 <script>
 "use strict";
@@ -261,6 +352,14 @@ const tip=$('#tip');
 function mostra(e,tit,linhas,rodape){tip.innerHTML=`<div class="t">${esc(tit)}</div>`+linhas.map(([n,v,c])=>`<div class="r"><span>${c?`<i style="background:${c}"></i>`:''}${esc(n)}</span><b>${esc(v)}</b></div>`).join('')+(rodape?`<div class="c">${esc(rodape)}</div>`:'');
   tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=e.clientY-h-16;tip.style.left=x+'px';tip.style.top=y+'px';}
 const some=()=>tip.style.opacity=0;
+let armado=null,tempoTip=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const t=e.target;
+  if(t.classList&&t.classList.contains('hit')){t.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY,bubbles:true}));clearTimeout(tempoTip);tempoTip=setTimeout(some,3500);}else some();},true);
+document.addEventListener('click',e=>{const t=e.target;if(!(t.classList&&t.classList.contains('hit'))||!MOB())return;
+  const k=Math.round(t.getBoundingClientRect().left)+'|'+Math.round(e.clientX/24);
+  if(armado!==k){armado=k;e.stopPropagation();e.preventDefault();}else{armado=null;}},true);
+addEventListener('scroll',()=>{if(MOB())some();},{passive:true});
+let eraMob=null;addEventListener('resize',()=>{if(!G)return;const m=MOB();if(m!==eraMob){eraMob=m;desenhar();}});
 
 const NS='http://www.w3.org/2000/svg';
 function el(t,a={},pai){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(pai)pai.appendChild(n);return n;}
@@ -279,6 +378,7 @@ function grade(s,y,mx,x0,x1,mn=0){const st=passos(mx-mn);for(let v=Math.ceil(mn/
 function contar(no,fim,fmt){const t0=performance.now(),dur=900;const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);no.textContent=fmt(fim*e);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 
 let D,G,MES,TRI='total';
+const MOB=()=>innerWidth<=640;
 const C={cv:'#9B2C40',cd:'#B8863A',cp:'#0A86A0',cp2:'#7DB9C6',cr:'#C0392B',cg:'#B4ABA0',vinho:'#6D1F2D',texto:'#262321',suave:'#6F655C',fraco:'#9A9086',verde:'#2E7D5B',amarelo:'#C98A1B',vermelho:'#B23A3A'};
 
 function iniciar(dados){
@@ -288,10 +388,14 @@ function iniciar(dados){
   $('#fonte').textContent=`Conta Azul · dados extraídos em ${ext} · atualização todo dia 15`;
   linhaTempo();
   document.querySelectorAll('#tri-modo button').forEach(b=>b.onclick=()=>{TRI=b.dataset.m;document.querySelectorAll('#tri-modo button').forEach(x=>x.classList.toggle('on',x===b));trimestral();});
-  $('#m-x').onclick=fechar;$('#modal').onclick=e=>{if(e.target.id==='modal')fechar();};
+  $('#m-x').onclick=fechar;$('#m-exp').onclick=()=>$('#modal').classList.toggle('grande');$('#modal').onclick=e=>{if(e.target.id==='modal')fechar();};
   addEventListener('keydown',e=>{if(e.key==='Escape')fechar();if(!$('#modal').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const i=G.meses.indexOf(MES)+(e.key==='ArrowLeft'?-1:1);if(G.meses[i])ir(G.meses[i]);}});
   $('#rodape').innerHTML=`<b>Como ler.</b> ${D.notas.geral.map(esc).join(' ')} Valores em base financeira (sem provisões nem depreciação). Use ← → no teclado para trocar de mês. Lakehouse C&amp;S · última extração ${ext} · padrão de classificação ${esc(G.plano_versao.split(' ')[0])}.`;
-  ir(G.meses[G.meses.length-1]);
+  ir(G.meses[G.meses.length-1]);eraMob=MOB();
+  const links=[...document.querySelectorAll('#nav a')];
+  links.forEach(a=>a.onclick=e=>{e.preventDefault();const alvo=$(a.getAttribute('href'));if(alvo.tagName==='DETAILS')alvo.open=true;alvo.scrollIntoView({behavior:'smooth'});});
+  const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.secao').forEach(x=>obs.observe(x));
 }
 function linhaTempo(){const n=$('#tempo');n.innerHTML='';let tri='';
   for(const m of G.meses){const t=Object.keys(G.trimestres).find(k=>G.trimestres[k].meses.includes(m));if(t!==tri){tri=t;const s=document.createElement('span');s.className='tri';s.textContent=t.split('-')[1].replace('T','')+'º tri '+t.slice(0,4);n.appendChild(s);}
@@ -350,7 +454,7 @@ function kpis(){
 
 /* ---------- evolução: barras + linha, mira que acompanha o mouse ---------- */
 function evolucao(){
-  const w=760,h=300,s=svg(w,h),M=G.meses,x0=52,x1=w-12,y0=h-30,yt=22;
+  const w=MOB()?390:760,h=MOB()?250:300,s=svg(w,h),M=G.meses,x0=MOB()?40:52,x1=w-(MOB()?6:12),y0=h-30,yt=22;
   const vals=M.flatMap(m=>[G.dre[m].receita_liquida,custosOp(G.dre[m]),G.dre[m].lucro]);
   const mx=Math.max(...vals)*1.08,mn=Math.min(0,...vals);const y=escala(mn,mx,y0,yt);
   const bw=(x1-x0)/M.length,b=Math.min(26,bw*0.3),px=i=>x0+bw*i+bw/2;
@@ -380,7 +484,7 @@ const DRILL={'Receita bruta':['REC_HON','REC_RT','REC_LEGAL','REC_CERT','REC_OUT
 function cascata(){
   const L=G.dre[MES];$('#cascata-sub').textContent=G.mes_nome[MES].longo+' · verde soma, rosado tira do resultado';
   const P=[['Receita bruta',L.receita_bruta,'t'],['Impostos e deduções',-L.deducoes],['Custos variáveis',-L.variaveis],['Pessoal',-L.pessoal],['Estrutura',-L.estrutura],['Financeiro',L.financeiro],['Lucro do mês',L.lucro,'t'],['Dívidas',-L.divida],['Retiradas',-L.retiradas],['Ficou no caixa',L.retido,'t']];
-  const w=540,h=310,s=svg(w,h),x0=6,x1=w-6,y0=h-50,yt=22;
+  const w=MOB()?390:540,h=MOB()?280:310,s=svg(w,h),x0=4,x1=w-4,y0=h-(MOB()?46:50),yt=22,fv=MOB()?8.6:10.5,fl=MOB()?8.4:10.2,cw=MOB()?8:11;
   let acc=0,pts=[];for(const [n,v,t] of P){if(t){pts.push([n,0,v,t]);acc=v;}else{pts.push([n,acc,acc+v]);acc+=v;}}
   const mx=Math.max(...pts.map(p=>Math.max(p[1],p[2]))),mn=Math.min(0,...pts.map(p=>Math.min(p[1],p[2])));const y=escala(mn,mx*1.07,y0,yt);
   const bw=(x1-x0)/pts.length;
@@ -389,9 +493,9 @@ function cascata(){
     const cor=t?(b>=0?C.vinho:C.vermelho):(v>=0?C.verde:n==='Retiradas'?C.cd:n==='Dívidas'?C.cp:'#C98F86');
     const r=el('rect',{x:cx+bw*0.15,y:top,width:bw*0.7,height:Math.max(1,bot-top),fill:cor,rx:3,class:'mk'},s);
     r.style.opacity=0;r.style.transition=`opacity .45s ease ${i*70}ms, filter .18s`;requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.opacity=1));
-    el('text',{x:cx+bw/2,y:top-5,'text-anchor':'middle','font-size':10.5,fill:t?C.vinho:C.suave,'font-weight':t?700:400},s).textContent=(v<0&&!t?'−':'')+curto(Math.abs(v)).replace('R$ ','');
-    const lab=el('text',{x:cx+bw/2,y:y0+15,'text-anchor':'middle','font-size':10.2,fill:t?C.vinho:C.suave,'font-weight':t?700:400},s);
-    n.split(' ').reduce((ls,wd)=>{const l=ls[ls.length-1];if(l&&(l+' '+wd).length<=11)ls[ls.length-1]=l+' '+wd;else ls.push(wd);return ls;},[]).forEach((ln,k)=>{const ts=el('tspan',{x:cx+bw/2,dy:k?12:0},lab);ts.textContent=ln+(k===0&&n==='Retiradas'?marca(MES):'');});
+    el('text',{x:cx+bw/2,y:top-5,'text-anchor':'middle','font-size':fv,fill:t?C.vinho:C.suave,'font-weight':t?700:400},s).textContent=(v<0&&!t?'−':'')+curto(Math.abs(v)).replace('R$ ','');
+    const lab=el('text',{x:cx+bw/2,y:y0+15,'text-anchor':'middle','font-size':fl,fill:t?C.vinho:C.suave,'font-weight':t?700:400},s);
+    n.split(' ').reduce((ls,wd)=>{const l=ls[ls.length-1];if(l&&(l+' '+wd).length<=cw)ls[ls.length-1]=l+' '+wd;else ls.push(wd);return ls;},[]).forEach((ln,k)=>{const ts=el('tspan',{x:cx+bw/2,dy:k?12:0},lab);ts.textContent=ln+(k===0&&n==='Retiradas'?marca(MES):'');});
     if(i<pts.length-1&&!pts[i+1][3])el('line',{x1:cx+bw*0.85,x2:cx+bw*1.15,y1:y(b),y2:y(b),stroke:'#CFC6BA'},s);
     const hit=el('rect',{x:cx,y:yt-18,width:bw,height:y0-yt+44,fill:'transparent',class:'hit'},s);
     hit.addEventListener('pointerenter',()=>r.style.filter='brightness(1.12) drop-shadow(0 3px 6px rgba(0,0,0,.18))');
@@ -414,11 +518,11 @@ function trimestral(){
   for(const [n,k,f,cls] of linhas){const val=t=>f?f(t):v(t,k);const ult=T[T.length-1],pen=T[T.length-2];
     const dpp=pen?(val(ult)-val(pen))*100:0;
     const comp=(G.trimestres[ult].completo||TRI==='media')&&pen?(cls==='pct'?`<span class="delta neutro">${dpp>=0?'+':'−'}${Math.abs(dpp).toLocaleString('pt-BR',{maximumFractionDigits:1})} p.p.</span>`:variacao(val(ult),val(pen),!/Custos|dívidas|Retiradas|aberto/.test(n))):'<span class="delta neutro">ver média</span>';
-    h+=`<tr class="${cls==='dest'?'dest':cls==='total'?'total':''}"><td>${n}</td>${T.map(t=>`<td>${cls==='pct'?pct(val(t)):curto(val(t))}</td>`).join('')}<td>${comp}</td></tr>`;}
+    h+=`<tr class="${cls==='dest'?'dest':cls==='total'?'total':''}"><td>${n}</td>${T.map(t=>`<td>${cls==='pct'?pct(val(t)):(MOB()?eixo(val(t)):curto(val(t)))}</td>`).join('')}<td>${comp}</td></tr>`;}
   $('#tri-tab').innerHTML=h+'</tbody>';
   const parc=T.filter(t=>!G.trimestres[t].completo);
-  $('#tri-sub').textContent=(TRI==='media'?'Média por mês em cada trimestre — compara de forma justa o trimestre em andamento':'Totais por trimestre')+(parc.length?` · * ${nomeT(parc[0]).replace(' *','')} parcial (${G.trimestres[parc[0]].meses.map(m=>G.mes_nome[m].curto).join(', ')})`:'');
-  const w=470,hh=260,s=svg(w,hh),x0=48,x1=w-8,y0=hh-28,yt=12;
+  $('#tri-sub').textContent=(MOB()?'Valores em R$ · ':'')+(TRI==='media'?'Média por mês em cada trimestre — compara de forma justa o trimestre em andamento':'Totais por trimestre')+(parc.length?` · * ${nomeT(parc[0]).replace(' *','')} parcial (${G.trimestres[parc[0]].meses.map(m=>G.mes_nome[m].curto).join(', ')})`:'');
+  const w=MOB()?390:470,hh=MOB()?230:260,s=svg(w,hh),x0=MOB()?40:48,x1=w-8,y0=hh-28,yt=12;
   const ser=[['receita_liquida',C.cv,'Receita líquida'],['lucro',C.cp,'Lucro'],['retiradas',C.cd,'Retiradas']];
   const mx=Math.max(...T.flatMap(t=>ser.map(([k])=>v(t,k))))*1.1;const y=escala(0,mx,y0,yt);grade(s,y,mx,x0,x1);
   const bw=(x1-x0)/T.length;
@@ -448,7 +552,7 @@ function custos(){
 
 /* ---------- recebimento: 100% empilhado, um eixo só ---------- */
 function regua(){
-  const M=G.meses,w=540,h=280,s=svg(w,h),x0=40,x1=w-8,y0=h-30,yt=24;
+  const M=G.meses,w=MOB()?390:540,h=MOB()?250:280,s=svg(w,h),x0=MOB()?34:40,x1=w-6,y0=h-30,yt=24;
   const y=escala(0,1,y0,yt);
   [0,.25,.5,.75,1].forEach(v=>{el('line',{x1:x0,x2:x1,y1:y(v),y2:y(v),stroke:v===0?'#D9D1C6':'#EFEAE2'},s);el('text',{x:x0-6,y:y(v)+4,'text-anchor':'end','font-size':10.5,fill:C.fraco},s).textContent=(v*100)+'%';});
   const bw=(x1-x0)/M.length,b=Math.min(34,bw*0.62);
@@ -456,7 +560,7 @@ function regua(){
     const tot=partes.reduce((a,p)=>a+p[1],0)||1;let base=0;const marks=[];const ult=partes.map(p=>p[1]>0).lastIndexOf(true);
     partes.forEach(([n,v,c],j)=>{if(v<=0)return;const f=v/tot;
       const p=barra(s,cx,y(base+f)+(j<ult?1:0),b,y(base)-(base>0?1:0),c,j===ult,i*40);p.setAttribute('opacity',m===MES?1:.85);marks.push(p);base+=f;});
-    const ab=r.em_aberto/tot;el('text',{x:cx+b/2,y:yt-8,'text-anchor':'middle','font-size':10.5,'font-weight':m===MES?700:500,fill:ab>0.08?C.vermelho:C.suave},s).textContent=pct(ab,0);
+    const ab=r.em_aberto/tot;el('text',{x:cx+b/2,y:yt-8,'text-anchor':'middle','font-size':MOB()?9:10.5,'font-weight':m===MES?700:500,fill:ab>0.08?C.vermelho:C.suave},s).textContent=pct(ab,0);
     el('text',{x:cx+b/2,y:h-10,'text-anchor':'middle','font-size':11.5,fill:m===MES?C.vinho:C.fraco,'font-weight':m===MES?700:400},s).textContent=nm(m);
     const hit=el('rect',{x:x0+bw*i,y:yt-20,width:bw,height:y0-yt+20,fill:'transparent',class:'hit'},s);
     hit.addEventListener('pointerenter',()=>marks.forEach(p=>p.style.filter='brightness(1.1)'));
@@ -467,7 +571,7 @@ function regua(){
 
 /* ---------- sócios ---------- */
 function socios(){
-  const M=G.meses,w=540,h=270,s=svg(w,h),x0=52,x1=w-8,y0=h-30,yt=16;
+  const M=G.meses,w=MOB()?390:540,h=MOB()?240:270,s=svg(w,h),x0=MOB()?40:52,x1=w-6,y0=h-30,yt=16;
   const parts=m=>{const L=G.dre[m];return [['Distribuição',L.SOC_DISTR,C.cv],['Cartões e contas pessoais',L.SOC_CARTAO+L.SOC_PESSOAIS_PJ,C.cd],['Parcelas de dívidas',L.divida,C.cp]];};
   const mx=Math.max(...M.map(m=>parts(m).reduce((a,p)=>a+p[1],0)),...M.map(m=>G.dre[m].lucro))*1.06;const y=escala(0,mx,y0,yt);grade(s,y,mx,x0,x1);
   const bw=(x1-x0)/M.length,b=Math.min(30,bw*0.56),px=i=>x0+bw*i+bw/2;
@@ -500,7 +604,7 @@ function dividas(){
 
 function indices(){
   const I=G.indices[MES],sm=I.semaforo;
-  $('#ind-sub').textContent=`${G.mes_nome[MES].longo} · faixas internas da gestão · clique para ver o ano`;
+  $('#ind-sub').textContent=`${G.mes_nome[MES].longo} · faixas internas da gestão · ${MOB()?'toque':'clique'} para ver o ano`;
   $('#indices').innerHTML=Object.keys(NOMES).map(k=>{const [n,exp,f]=NOMES[k];const v=I[k],st=sm[k]||'cinza';
     return `<div class="ind" data-k="${k}" style="cursor:pointer"><span class="bola" style="background:${CORSEM[st]}"></span><div class="n">${n}<small>${exp} · ${TXTSEM[st]}</small></div><div class="v">${v==null?'—':f==='pct'?pct(v,0):v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'×'}</div></div>`;}).join('');
   $('#indices').querySelectorAll('.ind').forEach(d=>d.onclick=()=>{const k=d.dataset.k,[n,,f]=NOMES[k];serieModal(n,m=>G.indices[m][k]??0,f==='pct'?x=>pct(x,0):x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'×',C.cp,1);});
@@ -535,15 +639,26 @@ function tabelaDRE(){
 
 /* ---------- janelas de detalhe ---------- */
 function abrirModal(t,sub,html){$('#m-tit').textContent=t;$('#m-sub').textContent=sub;const c=$('#m-corpo');c.innerHTML='';if(typeof html==='string')c.innerHTML=html;else c.appendChild(html);$('#modal').hidden=false;some();$('#m-x').focus();}
-function fechar(){$('#modal').hidden=true;}
+function fechar(){$('#modal').hidden=true;$('#modal').classList.remove('grande');}
 function detalhe(titulo,grupos){
-  const det=(G.detalhe||{})[MES]||{};let h='',tot=0;
-  for(const g of grupos){const x=det[g];if(!x||Math.abs(x.total)<0.5)continue;tot+=x.total;
-    h+=`<h4><span>${esc(G.grupos[g]||g)}</span><span>${brl(x.total)} · ${x.n} lançamento(s)</span></h4><table><tbody>${x.itens.map(i=>`<tr><td>${esc(i.d)}${i.p?`<div style="font-size:11.5px;color:var(--fraco)">${esc(i.p)}</div>`:''}</td><td style="color:var(--fraco);width:60px">${i.dt}</td><td style="width:120px">${brl(i.v,2)}</td></tr>`).join('')}</tbody></table>${x.n>x.itens.length?`<div style="font-size:11.5px;color:var(--fraco);margin-top:4px">+ ${x.n-x.itens.length} lançamento(s) menores</div>`:''}`;}
-  abrirModal(titulo,`${G.mes_nome[MES].longo} · ${brl(tot)} · maiores lançamentos de cada grupo (vencimento no mês)`,h||'<p>Sem lançamentos neste grupo no mês.</p>');
+  const det=(G.detalhe||{})[MES]||{};let tot=0,n=0;const box=document.createElement('div');
+  const busca=document.createElement('input');busca.className='busca';busca.placeholder='Buscar lançamento, fornecedor ou cliente…';box.appendChild(busca);
+  const lista=document.createElement('div');box.appendChild(lista);
+  const linhaTab=(i,extra)=>`<tr ${extra?'hidden data-extra="1" ':''}data-q="${esc((i.d+' '+i.p).toLowerCase())}"><td>${esc(i.d)}${i.p?`<div style="font-size:11.5px;color:var(--fraco)">${esc(i.p)}</div>`:''}</td><td style="color:var(--fraco);width:54px">${i.dt}</td><td style="width:118px">${brl(i.v,2)}</td></tr>`;
+  for(const g of grupos){const x=det[g];if(!x||Math.abs(x.total)<0.5)continue;tot+=x.total;n+=x.n;
+    const sec=document.createElement('section');
+    sec.innerHTML=`<h4><span>${esc(G.grupos[g]||g)}</span><span>${brl(x.total)} · ${x.n} lançamento(s)</span></h4><table><tbody>${x.itens.map((i,k)=>linhaTab(i,k>=8)).join('')}</tbody></table>`;
+    if(x.itens.length>8){const b=document.createElement('button');b.className='mais';const rot=()=>b.dataset.ab==='1'?'Mostrar só os 8 maiores ▴':`Ver todos os ${x.itens.length} lançamentos ▾`;b.textContent=rot();
+      b.onclick=()=>{const ab=b.dataset.ab!=='1';b.dataset.ab=ab?'1':'';sec.querySelectorAll('tr[data-extra]').forEach(r=>r.hidden=!ab);b.textContent=rot();if(ab&&!MOB())$('#modal').classList.add('grande');};sec.appendChild(b);}
+    lista.appendChild(sec);}
+  busca.oninput=()=>{const q=busca.value.trim().toLowerCase();lista.querySelectorAll('section').forEach(sec=>{const b=sec.querySelector('.mais');let vis=0;
+    sec.querySelectorAll('tr').forEach(r=>{const ok=q?r.dataset.q.includes(q):(!r.dataset.extra||(b&&b.dataset.ab==='1'));r.hidden=!ok;if(ok)vis++;});
+    if(b)b.hidden=!!q;sec.hidden=!!q&&!vis;});};
+  if(!lista.children.length)box.innerHTML='<p>Sem lançamentos neste grupo no mês.</p>';
+  abrirModal(titulo,`${G.mes_nome[MES].longo} · ${brl(tot)} · ${n} lançamento(s), do maior para o menor`,box);
 }
 function serieModal(nome,f,fmt,cor,ehPct){
-  const M=G.meses,w=700,h=260,s=svg(w,h),x0=56,x1=w-10,y0=h-30,yt=26;const vals=M.map(f);const mn=Math.min(0,...vals),mx=Math.max(...vals)*1.15||1;const y=escala(mn,mx,y0,yt);
+  const M=G.meses,w=MOB()?390:700,h=MOB()?230:260,s=svg(w,h),x0=MOB()?40:56,x1=w-8,y0=h-30,yt=26;const vals=M.map(f);const mn=Math.min(0,...vals),mx=Math.max(...vals)*1.15||1;const y=escala(mn,mx,y0,yt);
   if(ehPct){const st=passos(mx-mn);for(let v=0;v<=mx;v+=st){el('line',{x1:x0,x2:x1,y1:y(v),y2:y(v),stroke:v?'#EFEAE2':'#D9D1C6'},s);el('text',{x:x0-6,y:y(v)+4,'text-anchor':'end','font-size':10.5,fill:C.fraco},s).textContent=fmt(v);}}else grade(s,y,mx,x0,x1,mn);
   const bw=(x1-x0)/M.length,b=Math.min(36,bw*0.55);
   M.forEach((m,i)=>{const v=vals[i];barra(s,x0+bw*i+(bw-b)/2,y(Math.max(0,v)),b,y(Math.min(0,v)),cor,true,i*45).setAttribute('opacity',m===MES?1:.5);
