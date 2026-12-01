@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel Financeiro · Canella &amp; Santos</title>
+<style>
+:root{--vinho:#6D1F2D;--vinho2:#8A3443;--dourado:#C9A46A;--dourado2:#E9DCC3;--petroleo:#0E4F5C;--petroleo2:#5E8F99;
+--fundo:#F6F3EE;--card:#FFFFFF;--linha:#E7E0D6;--texto:#2B2B2B;--suave:#6F655C;--verde:#2E7D5B;--amarelo:#C98A1B;--vermelho:#B23A3A;--cinza:#B9B1A7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--texto);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+.num{font-variant-numeric:tabular-nums}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#5a1825 0%,var(--vinho) 55%,#3e121b 100%)}
+#login .box{background:#fff;border-radius:14px;padding:38px 40px;width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
+#login img{height:64px;margin-bottom:10px}
+#login h1{font-size:22px;color:var(--vinho);margin:6px 0 2px}
+#login p{color:var(--suave);margin:0 0 22px;font-size:13px}
+#login input{width:100%;padding:12px 14px;border:1px solid var(--linha);border-radius:8px;font-size:15px}
+#login button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--vinho);color:#fff;font-size:15px;cursor:pointer}
+#login button:hover{background:var(--vinho2)}
+#status{min-height:20px;margin-top:12px;font-size:13px;color:var(--vermelho)}
+#login .filete{height:3px;background:linear-gradient(90deg,var(--dourado),var(--vinho));border-radius:2px;margin:18px auto 0;width:80px}
+/* topo */
+header{background:var(--vinho);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header .in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 24px}
+header .logo{background:#fff;border-radius:8px;padding:4px 10px;display:flex}
+header .logo img{height:34px}
+header .tit{flex:1}
+header .tit b{font-family:Georgia,serif;font-weight:normal;font-size:19px;display:block}
+header .tit span{font-size:12px;color:var(--dourado2)}
+header select,header button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:7px 10px;font-size:13px;cursor:pointer}
+header select option{color:#222}
+header .filete{height:3px;background:var(--dourado)}
+main{max-width:1320px;margin:0 auto;padding:22px 24px 40px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:4px 0 16px}
+.hero h1{font-size:30px;margin:0;color:var(--vinho)}
+.hero .leitura{color:var(--suave);max-width:760px;font-size:14.5px;margin-top:4px}
+.hero .leitura b{color:var(--texto)}
+.selo{font-size:12px;color:var(--suave);text-align:right;white-space:nowrap}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px 10px;border:1px solid var(--linha);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--vinho))}
+.kpi .rot{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+.kpi .val{font-size:24px;font-family:Georgia,serif;margin:4px 0 2px}
+.kpi .sub{font-size:12px;color:var(--suave);min-height:18px}
+.delta{font-size:12px;font-weight:600}
+.delta.bom{color:var(--verde)}.delta.ruim{color:var(--vermelho)}.delta.neutro{color:var(--suave)}
+.kpi svg{display:block;margin-top:6px}
+/* cards */
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.g2{grid-template-columns:1.35fr 1fr}.g2b{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:16px 18px}
+.card h2{font-size:18px;margin:0;color:var(--vinho)}
+.card .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.card .cab small{display:block;color:var(--suave);font-size:12.5px;margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 10px;font-size:12px;cursor:pointer;color:var(--suave)}
+.seg button.on{background:var(--petroleo);color:#fff}
+.legenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--suave);margin-top:6px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-weight:600;color:var(--suave);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:6px 8px;border-bottom:2px solid var(--dourado)}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 8px;border-bottom:1px solid var(--linha);text-align:right}
+tr.total td{font-weight:700;background:#FAF7F2}
+tr.dest td{color:var(--vinho);font-weight:700}
+td .barra{height:6px;border-radius:3px;background:var(--dourado2);margin-top:3px}
+.semaforo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ind{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--linha);border-radius:9px}
+.ind .bola{width:12px;height:12px;border-radius:50%;flex:none}
+.ind .n{flex:1;font-size:12.5px;color:var(--suave)}
+.ind .v{font-family:Georgia,serif;font-size:17px}
+.ind small{display:block;font-size:11px;color:var(--cinza)}
+.lista{margin:0;padding:0;list-style:none}
+.lista li{padding:9px 0 9px 22px;border-bottom:1px solid var(--linha);position:relative;font-size:13px}
+.lista li:before{content:"▪";color:var(--dourado);position:absolute;left:4px;top:8px}
+.lista li b{color:var(--vinho)}
+.nota{background:#FBF6EC;border-left:3px solid var(--dourado);padding:8px 12px;border-radius:0 8px 8px 0;font-size:12.5px;margin-top:10px;color:#5b4a2f}
+.tip{position:fixed;pointer-events:none;background:#2b2b2b;color:#fff;font-size:12px;padding:7px 9px;border-radius:7px;opacity:0;transition:opacity .1s;z-index:20;max-width:260px}
+footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;color:var(--suave);font-size:12px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g2b,.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}header .tit span{display:none}.hero{flex-direction:column;align-items:flex-start}}
+@media print{header{position:static}#sair{display:none}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="box" id="acesso">
+    <img src="logo.png" alt="Canella &amp; Santos">
+    <h1>Painel Financeiro da Gestão</h1>
+    <p>Acesso restrito à diretoria</p>
+    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+    <button id="entrar">Entrar</button>
+    <div id="status"></div>
+    <div class="filete"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header>
+  <div class="in">
+    <div class="logo"><img src="logo.png" alt="Canella &amp; Santos"></div>
+    <div class="tit"><b>Painel Financeiro da Gestão</b><span id="fonte"></span></div>
+    <select id="mes" aria-label="Mês de referência"></select>
+    <button id="sair">Sair</button>
+  </div>
+  <div class="filete"></div>
+</header>
+<main>
+  <div class="hero">
+    <div><h1 id="titulo"></h1><div class="leitura" id="leitura"></div></div>
+    <div class="selo" id="selo"></div>
+  </div>
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid g2">
+    <div class="card"><div class="cab"><div><h2>Evolução mensal</h2><small>Receita líquida, custos operacionais e lucro do mês</small></div></div>
+      <div id="evolucao"></div>
+      <div class="legenda"><span><i style="background:var(--vinho)"></i>Receita líquida</span><span><i style="background:var(--dourado2)"></i>Custos (variáveis, pessoal e estrutura)</span><span><i style="background:var(--petroleo)"></i>Lucro do mês</span></div>
+    </div>
+    <div class="card"><div class="cab"><div><h2>Do faturamento ao lucro</h2><small id="cascata-sub"></small></div></div>
+      <div id="cascata"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="cab"><div><h2>Comparativo trimestral</h2><small id="tri-sub">Totais por trimestre de 2026</small></div>
+      <div class="seg" id="tri-modo"><button data-m="total" class="on">Total</button><button data-m="media">Média mensal</button></div></div>
+    <div class="grid g2" style="margin:0">
+      <div style="overflow-x:auto"><table id="tri-tab"></table></div>
+      <div><div id="tri-graf"></div><div class="legenda"><span><i style="background:var(--vinho)"></i>Receita líquida</span><span><i style="background:var(--petroleo)"></i>Lucro</span><span><i style="background:var(--dourado)"></i>Retiradas</span></div></div>
+    </div>
+  </div>
+
+  <div class="grid g2b">
+    <div class="card"><div class="cab"><div><h2>Para onde vai o dinheiro</h2><small id="custos-sub"></small></div></div><div id="custos"></div></div>
+    <div class="card"><div class="cab"><div><h2>Recebimento dos honorários</h2><small>Títulos de cada mês: quando foram pagos e quanto segue em aberto</small></div></div>
+      <div id="regua"></div>
+      <div class="legenda"><span><i style="background:var(--petroleo)"></i>Pago no mês</span><span><i style="background:var(--petroleo2)"></i>Pago depois (atraso)</span><span><i style="background:var(--vermelho)"></i>Em aberto hoje</span><span><i style="background:var(--cinza)"></i>Perdido</span><span><i style="background:var(--dourado)"></i>% em aberto</span></div>
+    </div>
+  </div>
+
+  <div class="grid g2b">
+    <div class="card"><div class="cab"><div><h2>Sócios e dívidas</h2><small>Retiradas depois do lucro e parcelas de empréstimos e do parcelamento</small></div></div>
+      <div id="socios"></div>
+      <div class="legenda"><span><i style="background:var(--vinho)"></i>Distribuição de lucros</span><span><i style="background:var(--vinho2);opacity:.6"></i>Cartões e contas pessoais</span><span><i style="background:var(--petroleo)"></i>Parcelas de dívidas</span><span><i style="background:var(--dourado)"></i>Lucro do mês</span></div>
+      <div id="socios-nota"></div>
+    </div>
+    <div class="card"><div class="cab"><div><h2>Dívidas em curso</h2><small id="div-sub"></small></div></div><table id="dividas"></table></div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><div class="cab"><div><h2>Saúde financeira</h2><small id="ind-sub"></small></div></div><div class="semaforo" id="indices"></div></div>
+    <div class="card"><div class="cab"><div><h2>Maiores devedores</h2><small id="dev-sub"></small></div></div><table id="devedores"></table></div>
+    <div class="card"><div class="cab"><div><h2>Pontos de atenção</h2><small>O que a diretoria deve olhar ou confirmar</small></div></div><ul class="lista" id="atencao"></ul></div>
+  </div>
+</main>
+<footer id="rodape"></footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SS='cs-fin-key';
+async function abrir(senha,salva){
+  const pack=await (await fetch('payload.json',{cache:'no-store'})).json();
+  let bruta;
+  if(salva&&salva.salt===pack.salt) bruta=un64(salva.key);
+  else{const mat=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveBits']);
+    bruta=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:un64(pack.salt),iterations:pack.iterations,hash:'SHA-256'},mat,256));}
+  const k=await crypto.subtle.importKey('raw',bruta,'AES-GCM',false,['decrypt']);
+  let plano;try{plano=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(pack.iv)},k,un64(pack.data));}catch(e){sessionStorage.removeItem(SS);throw Error('Senha incorreta.');}
+  sessionStorage.setItem(SS,JSON.stringify({salt:pack.salt,key:btoa(String.fromCharCode(...bruta))}));
+  return JSON.parse(new TextDecoder().decode(plano));
+}
+$('#acesso').onsubmit=async e=>{e.preventDefault();$('#entrar').disabled=true;$('#status').textContent='Abrindo…';
+  try{iniciar(await abrir($('#senha').value,null));}catch(err){$('#status').textContent=err.message;}finally{$('#entrar').disabled=false;$('#senha').value='';}};
+$('#sair').onclick=()=>{sessionStorage.removeItem(SS);location.reload();};
+(async()=>{const s=sessionStorage.getItem(SS);if(s){try{iniciar(await abrir(null,JSON.parse(s)));}catch(e){}}})();
+
+/* ---------- formatação ---------- */
+const brl=(v,d=0)=>(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function curto(v){const a=Math.abs(v),s=v<0?'−':'';if(a>=1e6)return s+'R$ '+(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+(a>=2e6?' milhões':' milhão');if(a>=1e3)return s+'R$ '+Math.round(a/1e3).toLocaleString('pt-BR')+' mil';return s+'R$ '+Math.round(a).toLocaleString('pt-BR');}
+const pct=(v,d=1)=>v==null?'—':(v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=$('#tip');
+function dica(el,html){el.addEventListener('mousemove',e=>{tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px';});el.addEventListener('mouseleave',()=>tip.style.opacity=0);}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a={},pai){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(pai)pai.appendChild(n);return n;}
+function svg(w,h){return el('svg',{viewBox:`0 0 ${w} ${h}`,width:'100%',preserveAspectRatio:'xMidYMid meet'});}
+function escala(min,max,a,b){return v=>a+(v-min)/((max-min)||1)*(b-a);}
+function passos(max){const raw=(max||1)/5,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+
+let D,G,MES,TRI='total';
+const C={vinho:'#6D1F2D',vinho2:'#8A3443',dourado:'#C9A46A',dourado2:'#E9DCC3',petroleo:'#0E4F5C',petroleo2:'#5E8F99',verde:'#2E7D5B',amarelo:'#C98A1B',vermelho:'#B23A3A',cinza:'#B9B1A7',suave:'#6F655C',linha:'#E7E0D6'};
+
+function iniciar(dados){
+  D=dados;G=D.gold;
+  $('#login').hidden=true;$('#app').hidden=false;
+  const sel=$('#mes');sel.innerHTML=G.meses.slice().reverse().map(m=>`<option value="${m}">${G.mes_nome[m].longo}</option>`).join('');
+  sel.onchange=()=>{MES=sel.value;desenhar();};
+  document.querySelectorAll('#tri-modo button').forEach(b=>b.onclick=()=>{TRI=b.dataset.m;document.querySelectorAll('#tri-modo button').forEach(x=>x.classList.toggle('on',x===b));trimestral();});
+  const ext=G.extracao.split('-').reverse().join('/');
+  $('#fonte').textContent=`Conta Azul · dados extraídos em ${ext}`;
+  $('#rodape').innerHTML=`<b>Como ler.</b> ${D.notas.geral.map(esc).join(' ')} Valores em base financeira (sem provisões nem depreciação). Lakehouse C&amp;S atualizado todo dia 15 com o mês anterior · última extração ${ext} · padrão de classificação ${esc(G.plano_versao.split(' ')[0])}.`;
+  MES=G.meses[G.meses.length-1];sel.value=MES;desenhar();
+}
+const ant=m=>{const i=G.meses.indexOf(m);return i>0?G.meses[i-1]:null;};
+const custosOp=L=>L.variaveis+L.pessoal+L.estrutura;
+const notasMes=m=>(D.notas.meses[m]||[]);
+const marca=m=>notasMes(m).some(n=>n.marca)?'*':'';
+
+function desenhar(){cabecalho();kpis();evolucao();cascata();trimestral();custos();regua();socios();dividas();indices();devedores();atencao();}
+
+function variacao(a,b,maiorMelhor=true){if(b==null||!b)return '';if(b<0||a<0)return '<span class="delta neutro">—</span>';const d=(a-b)/Math.abs(b);const bom=maiorMelhor?d>=0:d<=0;
+  return `<span class="delta ${Math.abs(d)<0.005?'neutro':bom?'bom':'ruim'}">${d>=0?'▲':'▼'} ${pct(Math.abs(d),0)}</span>`;}
+
+function cabecalho(){
+  const L=G.dre[MES],A=ant(MES)?G.dre[ant(MES)]:null,ina=G.inadimplencia[MES];
+  $('#titulo').textContent=G.mes_nome[MES].longo;
+  const m=L.receita_liquida?L.lucro/L.receita_liquida:0;
+  let t=`Faturou <b>${curto(L.receita_bruta)}</b>`;
+  if(A)t+=` (${L.receita_bruta>=A.receita_bruta?'+':'−'}${pct(Math.abs(L.receita_bruta/A.receita_bruta-1),0)} sobre ${G.mes_nome[ant(MES)].curto})`;
+  t+=`, gerou lucro de <b>${curto(L.lucro)}</b> (${pct(m,0)} da receita líquida) e retirou <b>${curto(L.retiradas)}</b>${marca(MES)} para os sócios. `;
+  t+=`Depois das dívidas e retiradas, ${L.retido>=0?'ficaram':'faltaram'} <b>${curto(Math.abs(L.retido))}</b> no caixa. Em aberto dos títulos do mês: <b>${pct(ina.taxa)}</b>.`;
+  $('#leitura').innerHTML=t;
+  $('#selo').innerHTML=`Referência: vencimento no mês<br>Comparação: ${A?G.mes_nome[ant(MES)].longo:'—'}`;
+}
+
+function spark(serie,cor,atual){const w=170,h=34,s=svg(w,h);const vals=serie.map(x=>x[1]);const mn=Math.min(0,...vals),mx=Math.max(...vals);
+  const x=escala(0,serie.length-1,3,w-3),y=escala(mn,mx,h-3,3);
+  el('path',{d:serie.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[1])).join(' '),fill:'none',stroke:cor,'stroke-width':1.8},s);
+  const i=serie.findIndex(p=>p[0]===atual);if(i>=0)el('circle',{cx:x(i),cy:y(serie[i][1]),r:3.2,fill:cor},s);return s;}
+
+function kpis(){
+  const L=G.dre[MES],a=ant(MES),A=a?G.dre[a]:null,I=G.indices[MES],ina=G.inadimplencia[MES];
+  const serie=f=>G.meses.map(m=>[m,f(m)]);
+  const K=[
+    {rot:'Faturamento',val:curto(L.receita_bruta),sub:variacao(L.receita_bruta,A&&A.receita_bruta)+' vs mês anterior',s:serie(m=>G.dre[m].receita_bruta),c:C.vinho},
+    {rot:'Lucro do mês',val:curto(L.lucro),sub:`margem ${pct(I.margem_liquida,0)} · `+variacao(L.lucro,A&&A.lucro),s:serie(m=>G.dre[m].lucro),c:C.petroleo},
+    {rot:'Recebido no mês',val:curto(I.recebido_no_mes),sub:'entradas de honorários e serviços',s:serie(m=>G.indices[m].recebido_no_mes),c:C.petroleo2},
+    {rot:'Em aberto do mês',val:pct(ina.taxa),sub:`${curto(ina.aberto)} · ${ina.titulos_abertos} títulos`,s:serie(m=>G.inadimplencia[m].taxa),c:C.vermelho},
+    {rot:'Retiradas dos sócios'+marca(MES),val:curto(L.retiradas),sub:`${pct(L.lucro>0?L.retiradas/L.lucro:null,0)} do lucro`,s:serie(m=>G.dre[m].retiradas),c:C.dourado},
+    {rot:'Parcelas de dívidas',val:curto(L.divida),sub:`${pct(L.receita_liquida?L.divida/L.receita_liquida:null,0)} da receita líquida`,s:serie(m=>G.dre[m].divida),c:C.cinza},
+  ];
+  const box=$('#kpis');box.innerHTML='';
+  for(const k of K){const d=document.createElement('div');d.className='kpi';d.style.setProperty('--c',k.c);
+    d.innerHTML=`<div class="rot">${k.rot}</div><div class="val num">${k.val}</div><div class="sub">${k.sub}</div>`;d.appendChild(spark(k.s,k.c,MES));box.appendChild(d);}
+}
+
+function eixoY(s,y,mx,x0,x1,fmt=curto){const st=passos(mx);for(let v=0;v<=mx*1.001;v+=st){el('line',{x1:x0,x2:x1,y1:y(v),y2:y(v),stroke:C.linha},s);el('text',{x:x0-6,y:y(v)+4,'text-anchor':'end','font-size':10.5,fill:C.suave},s).textContent=eixo(v);}}
+function eixo(v){return v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e3?Math.round(v/1e3)+' mil':String(Math.round(v));}
+
+function evolucao(){
+  const w=720,h=290,s=svg(w,h),M=G.meses,x0=54,x1=w-10,y0=h-28,yt=12;
+  const mx=Math.max(...M.map(m=>Math.max(G.dre[m].receita_liquida,custosOp(G.dre[m]))))*1.08;const y=escala(0,mx,y0,yt);
+  eixoY(s,y,mx,x0,x1);
+  const bw=(x1-x0)/M.length;
+  M.forEach((m,i)=>{const L=G.dre[m],cx=x0+bw*i+bw/2,b=bw*0.3;const on=m===MES;
+    if(on)el('rect',{x:x0+bw*i+2,y:yt-6,width:bw-4,height:y0-yt+6,fill:'#F6EFE3',rx:6},s);
+    const r1=el('rect',{x:cx-b-1,y:y(L.receita_liquida),width:b,height:y0-y(L.receita_liquida),fill:C.vinho,rx:2},s);
+    const r2=el('rect',{x:cx+1,y:y(custosOp(L)),width:b,height:y0-y(custosOp(L)),fill:C.dourado2,rx:2},s);
+    const g=el('rect',{x:x0+bw*i,y:yt,width:bw,height:y0-yt,fill:'transparent',style:'cursor:pointer'},s);
+    dica(g,`<b>${G.mes_nome[m].longo}</b>${marca(m)}<br>Receita líquida ${brl(L.receita_liquida)}<br>Custos ${brl(custosOp(L))}<br>Lucro ${brl(L.lucro)} (${pct(L.lucro/L.receita_liquida,0)})`);
+    g.onclick=()=>{MES=m;$('#mes').value=m;desenhar();};
+    el('text',{x:cx,y:h-10,'text-anchor':'middle','font-size':11,fill:on?C.vinho:C.suave,'font-weight':on?700:400},s).textContent=G.mes_nome[m].curto.split('/')[0]+marca(m);});
+  const px=i=>x0+bw*i+bw/2;
+  el('path',{d:M.map((m,i)=>(i?'L':'M')+px(i)+' '+y(Math.max(0,G.dre[m].lucro))).join(' '),fill:'none',stroke:C.petroleo,'stroke-width':2.5},s);
+  M.forEach((m,i)=>{el('circle',{cx:px(i),cy:y(Math.max(0,G.dre[m].lucro)),r:m===MES?5:3.5,fill:'#fff',stroke:C.petroleo,'stroke-width':2},s);
+    if(m===MES)el('text',{x:px(i),y:y(G.dre[m].lucro)-10,'text-anchor':'middle','font-size':11,'font-weight':700,fill:C.petroleo},s).textContent=curto(G.dre[m].lucro).replace('R$ ','');});
+  $('#evolucao').innerHTML='';$('#evolucao').appendChild(s);
+}
+
+function cascata(){
+  const L=G.dre[MES];$('#cascata-sub').textContent=G.mes_nome[MES].longo+' · cada barra soma ou tira do resultado';
+  const P=[['Receita bruta',L.receita_bruta,'t'],['Impostos e deduções',-L.deducoes],['Custos variáveis',-L.variaveis],['Pessoal',-L.pessoal],['Estrutura',-L.estrutura],['Financeiro',L.financeiro],['Lucro do mês',L.lucro,'t'],['Dívidas',-L.divida],['Retiradas'+marca(MES),-L.retiradas],['Ficou no caixa',L.retido,'t']];
+  const w=520,h=300,s=svg(w,h),x0=10,x1=w-8,y0=h-46,yt=16;
+  let acc=0,pts=[];for(const [n,v,t] of P){if(t){pts.push([n,0,v,t]);acc=v;}else{pts.push([n,acc,acc+v]);acc+=v;}}
+  const mx=Math.max(...pts.map(p=>Math.max(p[1],p[2]))),mn=Math.min(0,...pts.map(p=>Math.min(p[1],p[2])));const y=escala(mn,mx*1.06,y0,yt);
+  const bw=(x1-x0)/pts.length;
+  el('line',{x1:x0,x2:x1,y1:y(0),y2:y(0),stroke:C.cinza},s);
+  pts.forEach((p,i)=>{const [n,a,b,t]=p,cx=x0+bw*i;const top=y(Math.max(a,b)),alt=Math.max(1,Math.abs(y(a)-y(b)));
+    const cor=t?(b>=0?C.vinho:C.vermelho):(b>=a?C.verde:(n.startsWith('Retiradas')?C.dourado:n==='Dívidas'?C.petroleo2:'#C9877F'));
+    const r=el('rect',{x:cx+bw*0.14,y:top,width:bw*0.72,height:alt,fill:cor,rx:2},s);
+    dica(r,`<b>${n}</b><br>${brl(t?b:b-a)}${L.receita_liquida?` · ${pct(Math.abs(t?b:b-a)/L.receita_liquida,0)} da receita líquida`:''}`);
+    el('text',{x:cx+bw/2,y:top-4,'text-anchor':'middle','font-size':10,fill:C.suave},s).textContent=curto(t?b:b-a).replace('R$ ','');
+    const lab=el('text',{x:cx+bw/2,y:y0+14,'text-anchor':'middle','font-size':10,fill:t?C.vinho:C.suave,'font-weight':t?700:400},s);
+    n.split(' ').reduce((ls,wd)=>{const l=ls[ls.length-1];if(l&&(l+' '+wd).length<=11)ls[ls.length-1]=l+' '+wd;else ls.push(wd);return ls;},[]).forEach((ln,k)=>{const ts=el('tspan',{x:cx+bw/2,dy:k?12:0},lab);ts.textContent=ln;});
+    if(i<pts.length-1&&!pts[i+1][3])el('line',{x1:cx+bw*0.86,x2:cx+bw*1.14,y1:y(b),y2:y(b),stroke:C.cinza,'stroke-dasharray':'2 2'},s);});
+  $('#cascata').innerHTML='';$('#cascata').appendChild(s);
+}
+
+function trimestral(){
+  const T=Object.keys(G.trimestres),fat=t=>TRI==='media'?G.trimestres[t].meses.length:1;
+  const v=(t,k)=>G.trimestres[t].dre[k]/fat(t);
+  const nomeT=t=>t.split('-')[1].replace('T','')+'º tri'+(G.trimestres[t].completo?'':' *');
+  const linhas=[['Receita bruta','receita_bruta'],['Receita líquida','receita_liquida'],['Custos operacionais',null,t=>(G.trimestres[t].dre.variaveis+G.trimestres[t].dre.pessoal+G.trimestres[t].dre.estrutura)/fat(t)],
+    ['Lucro','lucro',null,'dest'],['Margem líquida',null,t=>G.trimestres[t].dre.lucro/G.trimestres[t].dre.receita_liquida,'pct'],['Parcelas de dívidas','divida'],['Retiradas dos sócios','retiradas'],['Ficou no caixa','retido',null,'total'],
+    ['Em aberto dos títulos',null,t=>{const r=G.trimestres[t].regua;const tot=r.no_mes+r.mes_seguinte+r.depois+r.em_aberto+r.perdido+r.antecipado;return r.em_aberto/tot;},'pct']];
+  let h=`<tr><th></th>${T.map(t=>`<th>${nomeT(t)}</th>`).join('')}<th>Var. último</th></tr>`;
+  for(const [n,k,f,cls] of linhas){const val=t=>f?f(t):v(t,k);const ult=T[T.length-1],pen=T[T.length-2];
+    const comp=(G.trimestres[ult].completo||TRI==='media')&&pen?(cls==='pct'?`<span class="delta neutro">${((val(ult)-val(pen))*100).toLocaleString('pt-BR',{maximumFractionDigits:1})} p.p.</span>`:variacao(val(ult),val(pen),!/Custos|dívidas|Retiradas|aberto/.test(n))):'<span class="delta neutro">—</span>';
+    h+=`<tr class="${cls==='dest'?'dest':cls==='total'?'total':''}"><td>${n}</td>${T.map(t=>`<td class="num">${cls==='pct'?pct(val(t)):curto(val(t))}</td>`).join('')}<td>${comp}</td></tr>`;}
+  $('#tri-tab').innerHTML=h;
+  const parc=T.filter(t=>!G.trimestres[t].completo);
+  $('#tri-sub').textContent=(TRI==='media'?'Média por mês em cada trimestre de 2026':'Totais por trimestre de 2026')+(parc.length?` · * ${nomeT(parc[0]).replace(' *','')} parcial (${G.trimestres[parc[0]].meses.map(m=>G.mes_nome[m].curto).join(', ')})${TRI==='total'?': use “Média mensal” para comparar':''}`:'');
+  const w=460,hh=250,s=svg(w,hh),x0=50,x1=w-8,y0=hh-26,yt=10;
+  const ser=[['receita_liquida',C.vinho],['lucro',C.petroleo],['retiradas',C.dourado]];
+  const mx=Math.max(...T.flatMap(t=>ser.map(([k])=>v(t,k))))*1.1;const y=escala(0,mx,y0,yt);eixoY(s,y,mx,x0,x1);
+  const bw=(x1-x0)/T.length;
+  T.forEach((t,i)=>{ser.forEach(([k,c],j)=>{const b=bw*0.22,x=x0+bw*i+bw*0.17+j*(b+2);const r=el('rect',{x,y:y(Math.max(0,v(t,k))),width:b,height:y0-y(Math.max(0,v(t,k))),fill:c,rx:2,opacity:G.trimestres[t].completo||TRI==='media'?1:.55},s);
+      dica(r,`<b>${nomeT(t)}</b><br>${{receita_liquida:'Receita líquida',lucro:'Lucro',retiradas:'Retiradas'}[k]}: ${brl(v(t,k))}`);});
+    el('text',{x:x0+bw*i+bw/2,y:hh-8,'text-anchor':'middle','font-size':11.5,fill:C.suave},s).textContent=nomeT(t);});
+  $('#tri-graf').innerHTML='';$('#tri-graf').appendChild(s);
+}
+
+function custos(){
+  const c=G.custos[MES],a=ant(MES),A=a?G.custos[a]:null,L=G.dre[MES];
+  $('#custos-sub').textContent=`${G.mes_nome[MES].longo} · % da receita líquida (${curto(L.receita_liquida)})${a?' · seta = comparação com '+G.mes_nome[a].curto:''}`;
+  const grupos=[['Pessoal',['PES_FOLHA','PES_ENCARGOS','PES_BENEF','PES_TERC','PES_PROLABORE']],['Tecnologia e sistemas',['TEC']],['Ocupação e estrutura',['OCUP']],['Comissões e repasses',['CV_COMISSOES','CV_REPASSES']],['Taxas pagas por clientes',['CV_TAXAS']],['Administrativas e cartões',['ADM','ADM_CARTAO']],['Serviços de terceiros',['SERV']],['Impostos sobre faturamento',['DED_IMPOSTOS']],['Marketing',['MKT']],['Tarifas e IOF',['FIN_DESP']],['Falhas assumidas',['PERDAS']]];
+  const it=grupos.map(([n,gs])=>[n,gs.reduce((s,g)=>s+(c[g]||0),0),A?gs.reduce((s,g)=>s+(A[g]||0),0):null]).filter(x=>x[1]>0.5).sort((p,q)=>q[1]-p[1]);
+  const mx=Math.max(...it.map(x=>x[1]));
+  let h='<table><tr><th>Grupo</th><th>Valor</th><th>% receita</th><th>Var.</th></tr>';
+  for(const [n,v,va] of it)h+=`<tr><td>${n}<div class="barra" style="width:${Math.max(2,v/mx*100)}%;background:${n==='Pessoal'?C.vinho:C.dourado}"></div></td><td class="num">${curto(v)}</td><td class="num">${pct(v/L.receita_liquida,0)}</td><td>${va!=null?variacao(v,va,false):''}</td></tr>`;
+  const tot=it.reduce((s,x)=>s+x[1],0),totA=A?it.reduce((s,x)=>s+(x[2]||0),0):null;
+  h+=`<tr class="total"><td>Total</td><td class="num">${curto(tot)}</td><td class="num">${pct(tot/L.receita_liquida,0)}</td><td>${totA?variacao(tot,totA,false):''}</td></tr></table>`;
+  $('#custos').innerHTML=h;
+}
+
+function regua(){
+  const M=G.meses,w=520,h=270,s=svg(w,h),x0=50,x1=w-40,y0=h-28,yt=12;
+  const tot=m=>{const r=G.regua[m];return r.no_mes+r.antecipado+r.mes_seguinte+r.depois+r.em_aberto+r.perdido;};
+  const mx=Math.max(...M.map(tot))*1.06;const y=escala(0,mx,y0,yt);eixoY(s,y,mx,x0,x1);
+  const mxp=Math.max(0.2,...M.map(m=>G.regua[m].em_aberto/tot(m)))*1.15,yp=escala(0,mxp,y0,yt);
+  const bw=(x1-x0)/M.length;
+  M.forEach((m,i)=>{const r=G.regua[m],cx=x0+bw*i+bw*0.18,b=bw*0.64;let base=0;
+    for(const [k,c] of [['no_mes',C.petroleo],['depois',C.petroleo2],['em_aberto',C.vermelho],['perdido',C.cinza]]){const val=k==='no_mes'?r.no_mes+r.antecipado:k==='depois'?r.mes_seguinte+r.depois:r[k];if(val<=0)continue;
+      el('rect',{x:cx,y:y(base+val),width:b,height:Math.max(0.5,y(base)-y(base+val)),fill:c,opacity:m===MES?1:.82},s);base+=val;}
+    const g=el('rect',{x:x0+bw*i,y:yt,width:bw,height:y0-yt,fill:'transparent'},s);
+    dica(g,`<b>${G.mes_nome[m].longo}</b><br>Pago no mês ${brl(r.no_mes+r.antecipado)}<br>Pago depois ${brl(r.mes_seguinte+r.depois)}<br>Em aberto hoje ${brl(r.em_aberto)} (${pct(r.em_aberto/tot(m))})<br>Perdido ${brl(r.perdido)}`);
+    el('text',{x:x0+bw*i+bw/2,y:h-10,'text-anchor':'middle','font-size':11,fill:m===MES?C.vinho:C.suave,'font-weight':m===MES?700:400},s).textContent=G.mes_nome[m].curto.split('/')[0];});
+  el('path',{d:M.map((m,i)=>(i?'L':'M')+(x0+bw*i+bw/2)+' '+yp(G.regua[m].em_aberto/tot(m))).join(' '),fill:'none',stroke:C.dourado,'stroke-width':2.2},s);
+  M.forEach((m,i)=>{const p=G.regua[m].em_aberto/tot(m);el('circle',{cx:x0+bw*i+bw/2,cy:yp(p),r:3,fill:C.dourado},s);if(m===MES||i===M.length-1)el('text',{x:x0+bw*i+bw/2,y:yp(p)-8,'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:'#8a6a35'},s).textContent=pct(p,0);});
+  $('#regua').innerHTML='';$('#regua').appendChild(s);
+}
+
+function socios(){
+  const M=G.meses,w=520,h=260,s=svg(w,h),x0=54,x1=w-8,y0=h-28,yt=12;
+  const parts=m=>{const L=G.dre[m];return [[L.SOC_DISTR,C.vinho,'Distribuição'],[L.SOC_CARTAO+L.SOC_PESSOAIS_PJ,C.vinho2,'Cartões e contas pessoais'],[L.divida,C.petroleo,'Dívidas']];};
+  const mx=Math.max(...M.map(m=>parts(m).reduce((a,p)=>a+p[0],0)),...M.map(m=>G.dre[m].lucro))*1.06;const y=escala(0,mx,y0,yt);eixoY(s,y,mx,x0,x1);
+  const bw=(x1-x0)/M.length;
+  M.forEach((m,i)=>{let base=0;const cx=x0+bw*i+bw*0.2,b=bw*0.6;
+    for(const [v,c] of parts(m)){if(v<=0)continue;el('rect',{x:cx,y:y(base+v),width:b,height:Math.max(.5,y(base)-y(base+v)),fill:c,opacity:c===C.vinho2?.6:1},s);base+=v;}
+    const g=el('rect',{x:x0+bw*i,y:yt,width:bw,height:y0-yt,fill:'transparent'},s);const L=G.dre[m];
+    dica(g,`<b>${G.mes_nome[m].longo}</b>${marca(m)}<br>Distribuição ${brl(L.SOC_DISTR)}<br>Cartões e contas pessoais ${brl(L.SOC_CARTAO+L.SOC_PESSOAIS_PJ)}<br>Dívidas ${brl(L.divida)}<br>Lucro do mês ${brl(L.lucro)}`);
+    el('text',{x:x0+bw*i+bw/2,y:h-10,'text-anchor':'middle','font-size':11,fill:m===MES?C.vinho:C.suave,'font-weight':m===MES?700:400},s).textContent=G.mes_nome[m].curto.split('/')[0]+marca(m);});
+  el('path',{d:M.map((m,i)=>(i?'L':'M')+(x0+bw*i+bw/2)+' '+y(Math.max(0,G.dre[m].lucro))).join(' '),fill:'none',stroke:C.dourado,'stroke-width':2.4,'stroke-dasharray':'5 3'},s);
+  $('#socios').innerHTML='';$('#socios').appendChild(s);
+  const ns=G.meses.flatMap(m=>notasMes(m).filter(n=>n.marca).map(n=>`${n.marca} ${G.mes_nome[m].curto}: <b>${esc(n.titulo)}</b>. ${esc(n.texto)}`));
+  $('#socios-nota').innerHTML=ns.map(n=>`<div class="nota">${n}</div>`).join('');
+}
+
+function dividas(){
+  const d=G.dividas[MES]||[];const emp=d.filter(x=>!x.pessoal);
+  $('#div-sub').textContent=`Parcelas lançadas em ${G.mes_nome[MES].curto} · saldo nominal = parcelas restantes × parcela (não é saldo devedor do banco)`;
+  let h='<tr><th>Contrato</th><th>Parcela</th><th>Pagas</th><th>Restam</th><th>Nominal restante</th></tr>';
+  for(const x of emp.sort((a,b)=>(b.nominal_restante||0)-(a.nominal_restante||0)))h+=`<tr><td>${esc(x.contrato)}</td><td class="num">${brl(x.parcela)}</td><td class="num">${x.atual??'—'}/${x.total??'—'}</td><td class="num">${x.restantes??'—'}</td><td class="num">${x.nominal_restante?curto(x.nominal_restante):'—'}</td></tr>`;
+  const tot=emp.reduce((s,x)=>s+(x.nominal_restante||0),0),par=emp.reduce((s,x)=>s+x.parcela,0);
+  h+=`<tr class="total"><td>Total da empresa</td><td class="num">${brl(par)}</td><td></td><td></td><td class="num">${curto(tot)}</td></tr>`;
+  const pess=d.filter(x=>x.pessoal);if(pess.length)h+=`<tr><td colspan="5" style="text-align:left;color:var(--suave);font-size:12px">Fora da empresa (pago como retirada): ${pess.map(x=>esc(x.contrato)+' '+brl(x.parcela)).join(' · ')}</td></tr>`;
+  const emprest=G.meses.filter(m=>G.emprestimos_recebidos[m]>0).map(m=>`${G.mes_nome[m].curto} ${curto(G.emprestimos_recebidos[m])}`);
+  if(emprest.length)h+=`<tr><td colspan="5" style="text-align:left;font-size:12px"><div class="nota" style="margin:4px 0 0">Empréstimos recebidos em 2026 (entrada de caixa, não é receita): ${emprest.join(' · ')}.</div></td></tr>`;
+  $('#dividas').innerHTML=h;
+}
+
+const NOMES={margem_liquida:['Margem líquida','lucro ÷ receita líquida','pct'],margem_ebitda:['Margem operacional','EBITDA ÷ receita líquida','pct'],inadimplencia:['Em aberto do mês','títulos do mês não pagos','pct'],pessoal_receita:['Peso do pessoal','pessoal ÷ receita líquida','pct'],payout:['Retiradas × sobra','retiradas ÷ lucro após dívidas','pct'],cobertura_divida:['Cobertura das dívidas','EBITDA ÷ parcelas','x'],maior_cliente:['Maior cliente','% do faturamento','pct'],margem_seguranca:['Margem de segurança','acima do ponto de equilíbrio','pct']};
+function indices(){
+  const I=G.indices[MES],sm=I.semaforo,cor={verde:C.verde,amarelo:C.amarelo,vermelho:C.vermelho,cinza:C.cinza};
+  $('#ind-sub').textContent=`${G.mes_nome[MES].longo} · faixas internas da gestão`;
+  $('#indices').innerHTML=Object.keys(NOMES).map(k=>{const [n,exp,f]=NOMES[k];const v=I[k];
+    return `<div class="ind"><span class="bola" style="background:${cor[sm[k]||'cinza']}"></span><div class="n">${n}<small>${exp}</small></div><div class="v num">${v==null?'—':f==='pct'?pct(v,0):v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'×'}</div></div>`;}).join('');
+}
+
+function devedores(){
+  const d=G.devedores.slice(0,10),tot=Object.values(G.aberto_por_mes).reduce((a,b)=>a+b,0);
+  $('#dev-sub').textContent=`Em aberto hoje, títulos de 2026 · total ${curto(tot)}`;
+  const mx=Math.max(...d.map(x=>x.valor));
+  $('#devedores').innerHTML='<tr><th>Cliente</th><th>Em aberto</th><th>Desde</th></tr>'+d.map(x=>`<tr><td>${esc(x.cliente.replace(/^(\d+)\s*-\s*/,'$1 · ').slice(0,36))}<div class="barra" style="width:${x.valor/mx*100}%;background:${C.vermelho};opacity:.55"></div></td><td class="num">${brl(x.valor)}</td><td class="num">${x.mais_antigo.slice(5,7)}/${x.mais_antigo.slice(2,4)}</td></tr>`).join('');
+}
+
+function atencao(){
+  const L=G.dre[MES],I=G.indices[MES],itens=[];
+  notasMes(MES).forEach(n=>itens.push(`<b>${esc(n.marca?n.marca+' ':'')}${esc(n.titulo)}.</b> ${esc(n.texto)}`));
+  if(I.payout!=null&&I.payout>1)itens.push(`<b>Retiradas acima da sobra.</b> Saiu ${pct(I.payout,0)} do que sobrou depois das dívidas.`);
+  if(L.retido<0)itens.push(`<b>Caixa consumido.</b> Dívidas e retiradas passaram o lucro em ${curto(-L.retido)}.`);
+  if(G.inadimplencia[MES].taxa>0.1)itens.push(`<b>Em aberto alto.</b> ${pct(G.inadimplencia[MES].taxa)} dos títulos do mês seguem sem pagamento.`);
+  (G.confirmar[MES]||[]).slice(0,5).forEach(t=>itens.push(esc(t)));
+  $('#atencao').innerHTML=itens.slice(0,8).map(t=>`<li>${t}</li>`).join('')||'<li>Nada fora do padrão no mês.</li>';
+}
+</script>
+</body>
+</html>
