@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6D1F2D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestão 360">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<title>Tarefas · Gestão C&amp;S 360</title>
+<style>
+:root{--vinho:#6D1F2D;--vinho2:#8A3443;--dourado:#C9A46A;--dourado2:#EADFC9;--petroleo:#0E4F5C;
+--atraso:#A8324A;--multa:#C98A1B;--trilho:#ECE6DC;
+--fundo:#F5F2EC;--card:#FFFFFF;--linha:#E9E2D8;--grade:#EFEAE2;--texto:#262321;--suave:#6F655C;--fraco:#9A9086;
+--verde:#2E7D5B;--vermelho:#B23A3A;--sombra:0 1px 2px rgba(60,30,20,.05),0 8px 24px rgba(60,30,20,.06)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+button,input,select{font:inherit}
+a{color:inherit}
+/* topo */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 6px 18px rgba(60,30,20,.06)}
+header .in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 26px 6px}
+header .logo{height:46px;display:block;filter:drop-shadow(0 2px 4px rgba(109,31,45,.18))}
+header .sep{width:1px;height:34px;background:var(--linha)}
+header .tit{flex:1;min-width:0}
+header .tit b{font-family:Georgia,serif;font-weight:normal;font-size:19px;color:var(--vinho);display:block;line-height:1.15}
+header .tit>span{font-size:12px;color:var(--suave)}
+.btn{background:#fff;color:var(--vinho);border:1px solid var(--linha);border-radius:9px;padding:7px 12px;font-size:13px;cursor:pointer;transition:all .15s;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--dourado);background:#FBF7F0}
+.abas{display:flex;gap:4px}
+.abas a{padding:7px 13px;border-radius:9px;text-decoration:none;color:var(--suave);font-size:13px;transition:all .15s}
+.abas a:hover{color:var(--vinho);background:#FBF7F0}
+.abas a.on{background:var(--vinho);color:#fff;box-shadow:0 4px 12px rgba(109,31,45,.25)}
+.filtros{max-width:1360px;margin:0 auto;padding:6px 26px 10px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:thin}
+.filtros .rot{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fraco);margin-right:4px;white-space:nowrap}
+.chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--suave);cursor:pointer;white-space:nowrap;transition:all .18s}
+.chip:hover{border-color:var(--dourado);color:var(--vinho);transform:translateY(-1px)}
+.chip.on{background:var(--vinho);border-color:var(--vinho);color:#fff;box-shadow:0 4px 12px rgba(109,31,45,.28)}
+.chip em{font-style:normal;font-size:11px;opacity:.75;margin-left:5px}
+.filete{height:3px;background:linear-gradient(90deg,var(--dourado) 0 38%,var(--vinho) 38% 100%)}
+main{max-width:1360px;margin:0 auto;padding:20px 26px 40px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin:6px 0 18px}
+.hero h1{font-size:34px;margin:0;color:var(--vinho);letter-spacing:-.01em}
+.hero .leitura{color:var(--suave);max-width:860px;font-size:15px;margin-top:6px}
+.hero .leitura b{color:var(--texto);font-weight:600}
+.selo{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:12px 18px;box-shadow:var(--sombra)}
+.selo .anel{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--verde) calc(var(--p)*1%),var(--trilho) 0);display:grid;place-items:center;transition:--p 1s}
+.selo .anel b{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;color:var(--texto)}
+.selo .rot{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fraco)}
+.selo .txt{font-size:13px;color:var(--suave);max-width:190px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:14px;padding:14px 16px 12px;border:1px solid var(--linha);position:relative;overflow:hidden;box-shadow:var(--sombra);opacity:0;animation:entra .5s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .2s,box-shadow .2s,border-color .2s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,30,20,.12);border-color:var(--dourado)}
+.kpi:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c,var(--vinho))}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kpi .rot{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .val{font-size:27px;font-weight:600;margin:4px 0 0;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--suave);min-height:18px}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.g2{grid-template-columns:1.35fr 1fr}.g2b{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;box-shadow:var(--sombra);min-width:0}
+.card h2{font-size:18px;margin:0;color:var(--vinho)}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.cab small{display:block;color:var(--suave);font-size:12.5px;margin-top:2px}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--suave)}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:9px;overflow:hidden;flex:none}
+.seg button{border:0;background:#fff;padding:6px 11px;font-size:12px;cursor:pointer;color:var(--suave)}
+.seg button.on{background:var(--petroleo);color:#fff}
+/* barras horizontais */
+.barras{display:flex;flex-direction:column;gap:2px}
+.br{display:grid;grid-template-columns:minmax(120px,210px) 1fr 92px;gap:10px;align-items:center;padding:5px 6px;border-radius:9px;cursor:pointer;transition:background .15s}
+.br:hover,.br.foco{background:#FBF7F0}
+.br .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .nm small{display:block;font-size:11px;color:var(--fraco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .trilho{position:relative;height:18px}
+.br .trilho .a,.br .trilho .m{position:absolute;left:0;border-radius:0 4px 4px 0;transform-origin:left;animation:cresce .8s cubic-bezier(.2,.8,.2,1) both}
+.br .trilho .a{top:0;height:11px;background:var(--atraso)}
+.br .trilho .m{top:13px;height:5px;background:var(--multa)}
+.br .num{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--suave)}
+.br .num b{color:var(--texto);font-size:14px}
+@keyframes cresce{from{transform:scaleX(0)}}
+.mais{margin-top:8px;border:0;background:none;color:var(--vinho);cursor:pointer;font-size:12.5px;padding:4px 6px}
+.mais:hover{text-decoration:underline}
+.vazio{color:var(--fraco);font-size:13px;padding:18px 6px;text-align:center}
+/* tabela */
+.busca{border:1px solid var(--linha);border-radius:9px;padding:7px 11px;font-size:13px;min-width:200px;outline:none}
+.busca:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(201,164,106,.18)}
+.rolagem{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-weight:600;color:var(--suave);font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:right;padding:7px 8px;border-bottom:2px solid var(--dourado);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--vinho)}
+th.ord:after{content:" ▾";color:var(--vinho)}th.ord.asc:after{content:" ▴"}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--linha);text-align:right;font-variant-numeric:tabular-nums}
+td small{color:var(--fraco);font-size:11.5px}
+tbody tr{transition:background .15s;cursor:pointer}
+tbody tr:hover{background:#FBF7F0}
+tr.total td{font-weight:700;background:#FAF7F2;cursor:default}
+.pill{display:inline-block;min-width:30px;padding:1px 8px;border-radius:999px;font-weight:600;text-align:center}
+.pill.a{background:#F6E3E7;color:#8A2238}.pill.m{background:#F7EBD5;color:#7A5210}.pill.z{color:var(--fraco);background:none;font-weight:400}
+.prazo{display:inline-flex;align-items:center;gap:6px}
+.prazo i{width:46px;height:6px;border-radius:3px;background:var(--trilho);overflow:hidden;display:inline-block}
+.prazo i span{display:block;height:100%;background:var(--verde)}
+/* linha do tempo */
+.evo svg{display:block;width:100%;height:auto}
+.evo text{font-size:11px;fill:var(--fraco)}
+/* painel lateral */
+#lado{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(30,18,14,.32);opacity:0;pointer-events:none;transition:opacity .2s}
+#lado.on{opacity:1;pointer-events:auto}
+#lado .pn{width:min(520px,100%);height:100%;background:#fff;box-shadow:-20px 0 50px rgba(0,0,0,.2);padding:22px 24px;overflow-y:auto;transform:translateX(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#lado.on .pn{transform:none}
+#lado h3{margin:0;color:var(--vinho);font-size:22px}
+#lado .fechar{float:right}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.mini div{border:1px solid var(--linha);border-radius:10px;padding:9px 10px}
+.mini span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+.mini b{font-size:20px}
+#tip{position:fixed;pointer-events:none;background:rgba(32,28,26,.96);color:#fff;font-size:12px;padding:9px 11px;border-radius:9px;opacity:0;transition:opacity .12s;z-index:50;min-width:160px;max-width:300px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+#tip .t{font-size:11px;color:#d9cfc2;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+#tip .r{display:flex;gap:14px;justify-content:space-between;margin:2px 0}
+#tip .r span{display:flex;align-items:center;gap:6px;color:#cfc6bb}
+#tip .r i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#tip .r b{font-variant-numeric:tabular-nums}
+#tip .c{margin-top:6px;font-size:11px;color:#C9A46A}
+footer{max-width:1360px;margin:0 auto;padding:0 26px 34px;color:var(--fraco);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:1150px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g2b{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+@media (max-width:640px){
+ header .in{padding:8px 14px 4px;gap:10px}header .logo{height:34px}header .sep,.so-pc{display:none}
+ header .tit b{font-size:15px;white-space:nowrap}header .tit>span{display:none}header .logo{height:30px}
+ .abas a{padding:6px 9px;font-size:12px}
+ .filtros{padding:4px 14px 8px}
+ main{padding:14px 12px 30px}
+ .hero h1{font-size:26px}.hero .leitura{font-size:14px}
+ .kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpi .val{font-size:22px}
+ .br{grid-template-columns:110px 1fr 74px;gap:6px}
+ .card{padding:14px 12px}
+ footer{padding:0 14px 24px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.kpi{opacity:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a href="./" title="Início"><img class="logo" src="logo.png" alt="Canella &amp; Santos"></a>
+    <div class="sep"></div>
+    <div class="tit"><b>Gestão C&amp;S 360</b><span id="fonte">Tarefas da equipe</span></div>
+    <nav class="abas"><a href="financeiro.html">🔒 Financeiro</a><a class="on" href="tarefas.html">Tarefas</a></nav>
+  </div>
+  <nav class="filtros" id="filtros" aria-label="Filtrar por departamento"></nav>
+  <div class="filete"></div>
+</header>
+
+<main id="app">
+  <section class="hero">
+    <div>
+      <h1 id="titulo">Tarefas da equipe</h1>
+      <div class="leitura" id="leitura">Carregando…</div>
+    </div>
+    <div class="selo" title="Concluídas no mês dentro do prazo">
+      <div class="anel" id="anel"><b id="anelv">–</b></div>
+      <div><div class="rot">Entregas no prazo</div><div class="txt" id="aneltxt"></div></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid g2">
+    <div class="card">
+      <div class="cab">
+        <div><h2>Em atraso por pessoa</h2><small>Clique numa pessoa para ver o detalhe</small></div>
+        <div class="legenda"><span><i style="background:var(--atraso)"></i>Em atraso</span><span><i style="background:var(--multa)"></i>Gerando multa</span></div>
+      </div>
+      <div class="barras" id="pessoas"></div>
+      <button class="mais" id="maisP" hidden></button>
+    </div>
+    <div class="card">
+      <div class="cab">
+        <div><h2>Por departamento</h2><small>Clique para filtrar o painel</small></div>
+      </div>
+      <div class="barras" id="deptos"></div>
+    </div>
+  </section>
+
+  <section class="grid g2b">
+    <div class="card">
+      <div class="cab">
+        <div><h2>Tarefas que mais atrasam</h2><small id="subTipos">Tipos de tarefa com mais pendências vencidas</small></div>
+      </div>
+      <div class="barras" id="tipos"></div>
+      <button class="mais" id="maisT" hidden></button>
+    </div>
+    <div class="card evo">
+      <div class="cab">
+        <div><h2>Evolução diária</h2><small id="subEvo">Tarefas em atraso e gerando multa, dia a dia</small></div>
+        <div class="legenda"><span><i style="background:var(--atraso)"></i>Em atraso</span><span><i style="background:var(--multa)"></i>Gerando multa</span></div>
+      </div>
+      <div id="evo"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cab">
+      <div><h2>Equipe</h2><small>Carga de trabalho de cada pessoa · clique no título da coluna para ordenar</small></div>
+      <input class="busca" id="busca" type="search" placeholder="Buscar pessoa…" aria-label="Buscar pessoa">
+    </div>
+    <div class="rolagem"><table id="tab"></table></div>
+  </section>
+</main>
+<footer><span id="rodape"></span><span>Fonte: Gestta · relatório de tarefas · atualização diária às 9h</span></footer>
+
+<aside id="lado" aria-hidden="true"><div class="pn" id="pn"></div></aside>
+<div id="tip"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n||0).toLocaleString('pt-BR');
+const pct=(a,b)=>b?Math.round(a/b*100):null;
+const nomeCurto=s=>s.split(' - ')[0].replace(/\s+/g,' ').trim();
+const cargo=s=>s.includes(' - ')?s.split(' - ').slice(1).join(' - '):'';
+const M=['abertas','impedimento','atrasadas','multa','vence_hoje','vence_7d','concl_mes','concl_mes_atraso','concl_mes_multa','desconsid_mes'];
+let D,dep='',busca='',ord={c:'atrasadas',asc:false},limP=12,limT=10;
+
+const tip=$('#tip');
+function mostra(e,html){tip.innerHTML=html;tip.style.opacity=1;move(e);}
+function move(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+function some(){tip.style.opacity=0;}
+const linhaTip=(cor,rot,v)=>`<div class="r"><span><i style="background:${cor}"></i>${rot}</span><b>${fmt(v)}</b></div>`;
+
+function soma(linhas,chave){const m={};for(const r of linhas){const k=r[chave];const a=m[k]||(m[k]={nome:k,deptos:new Set(),...Object.fromEntries(M.map(x=>[x,0]))});M.forEach(x=>a[x]+=+r[x]);a.deptos.add(r.departamento);}return Object.values(m);}
+function filtradas(){return D.pessoa_departamento.filter(r=>!dep||r.departamento===dep);}
+function tot(l){const t=Object.fromEntries(M.map(x=>[x,0]));l.forEach(r=>M.forEach(x=>t[x]+=+r[x]));return t;}
+
+function filtros(){
+  const deps=soma(D.pessoa_departamento,'departamento').filter(d=>d.abertas||d.atrasadas).sort((a,b)=>b.atrasadas-a.atrasadas||b.abertas-a.abertas);
+  $('#filtros').innerHTML='<span class="rot">Departamento</span>'+[{nome:'',atrasadas:D.totais.atrasadas}].concat(deps).map(d=>
+    `<button class="chip${d.nome===dep?' on':''}" data-d="${d.nome}">${d.nome||'Todos'}<em>${fmt(d.atrasadas)}</em></button>`).join('');
+  $('#filtros').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{dep=b.dataset.d;limP=12;limT=10;desenha();});
+}
+
+function kpis(t){
+  const noPrazo=pct(t.concl_mes-t.concl_mes_atraso,t.concl_mes);
+  const k=[
+    ['Em atraso',t.atrasadas,'var(--atraso)',`${pct(t.atrasadas,t.abertas)??0}% das abertas`],
+    ['Gerando multa',t.multa,'var(--multa)',t.multa?'pede ação hoje':'nenhuma'],
+    ['Abertas',t.abertas,'var(--vinho)',`${fmt(t.impedimento)} com impedimento`],
+    ['Vencem hoje',t.vence_hoje,'var(--petroleo)','ainda no prazo'],
+    ['Próximos 7 dias',t.vence_7d,'var(--petroleo)','a vencer'],
+    ['Concluídas no mês',t.concl_mes,'var(--verde)',noPrazo==null?'—':`${noPrazo}% no prazo`]];
+  $('#kpis').innerHTML=k.map(([r,v,c,s],i)=>`<div class="kpi" style="--c:${c};animation-delay:${i*60}ms"><div class="rot">${r}</div><div class="val" data-v="${v}">0</div><div class="sub">${s}</div></div>`).join('');
+  $('#kpis').querySelectorAll('.val').forEach(el=>{const alvo=+el.dataset.v,t0=performance.now();const passo=n=>{const p=Math.min(1,(n-t0)/700);el.textContent=fmt(Math.round(alvo*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(passo);};requestAnimationFrame(passo);});
+  $('#anel').style.setProperty('--p',noPrazo??0);$('#anelv').textContent=noPrazo==null?'–':noPrazo+'%';
+  $('#aneltxt').textContent=t.concl_mes?`${fmt(t.concl_mes-t.concl_mes_atraso)} de ${fmt(t.concl_mes)} entregas do mês saíram no prazo`:'Sem entregas no mês ainda';
+}
+
+function leitura(t,pess){
+  const top=pess.filter(p=>p.atrasadas).slice(0,2);
+  const deps=soma(filtradas(),'departamento').sort((a,b)=>b.atrasadas-a.atrasadas);
+  const qual=dep?`no <b>${dep}</b>`:'na equipe';
+  let s=`Hoje há <b>${fmt(t.atrasadas)} tarefas em atraso</b> ${qual}`+(t.multa?`, <b>${fmt(t.multa)} já gerando multa</b>`:'')+` e ${fmt(t.vence_7d)} vencendo nos próximos 7 dias.`;
+  if(!dep&&deps[0]&&deps[0].atrasadas&&t.atrasadas)s+=` O departamento <b>${deps[0].nome}</b> concentra ${pct(deps[0].atrasadas,t.atrasadas)}% dos atrasos.`;
+  if(top.length)s+=` Quem mais acumula: ${top.map(p=>`<b>${nomeCurto(p.nome)}</b> (${fmt(p.atrasadas)})`).join(' e ')}.`;
+  if(!t.atrasadas)s=`Nenhuma tarefa em atraso ${qual}. 👏 ${fmt(t.vence_7d)} vencem nos próximos 7 dias.`;
+  $('#leitura').innerHTML=s;
+}
+
+function barras(el,itens,{rot,sub,clique,max}){
+  if(!itens.length){el.innerHTML='<div class="vazio">Nada em atraso aqui.</div>';return;}
+  const mx=max||Math.max(1,...itens.map(i=>Math.max(i.atrasadas,i.multa)));
+  el.innerHTML=itens.map((i,n)=>`<div class="br" data-i="${n}" tabindex="0"><div class="nm">${rot(i)}${sub?`<small>${sub(i)}</small>`:''}</div>
+    <div class="trilho"><div class="a" style="width:${i.atrasadas?`max(5px,${i.atrasadas/mx*100}%)`:0};animation-delay:${n*25}ms"></div><div class="m" style="width:${i.multa?`max(5px,${i.multa/mx*100}%)`:0};animation-delay:${n*25+80}ms"></div></div>
+    <div class="num"><b>${fmt(i.atrasadas)}</b>${i.multa?` · <span style="color:#8a5c12">${fmt(i.multa)}</span>`:''}</div></div>`).join('');
+  el.querySelectorAll('.br').forEach(b=>{const i=itens[+b.dataset.i];
+    b.onmousemove=e=>mostra(e,`<div class="t">${i.nome}</div>${linhaTip('var(--atraso)','Em atraso',i.atrasadas)}${linhaTip('var(--multa)','Gerando multa',i.multa)}${linhaTip('#d9cfc2','Abertas',i.abertas)}${i.concl_mes!=null?linhaTip('var(--verde)','Concluídas no mês',i.concl_mes):''}<div class="c">${clique?'Clique para ver mais':''}</div>`);
+    b.onmouseleave=some;if(clique){b.onclick=()=>{some();clique(i);};b.onkeydown=e=>{if(e.key==='Enter')clique(i);};}});
+}
+
+function evolucao(){
+  const s=D.evolucao_filtro(dep);const W=560,H=210,pl=36,pr=14,pt=14,pb=26;
+  if(s.length<2){const u=s[0]||{atrasadas:0,multa:0,data:D.data};
+    $('#evo').innerHTML=`<div class="vazio" style="padding:34px 6px"><div style="font-size:30px;color:var(--atraso);font-weight:600">${fmt(u.atrasadas)}</div>em atraso em ${dataBR(u.data)} · ${fmt(u.multa)} gerando multa<br><br>O gráfico ganha forma a partir da próxima carga diária (9h).</div>`;$('#subEvo').textContent='Histórico começa em '+dataBR(s[0]?.data||D.data);return;}
+  const mx=Math.max(1,...s.map(p=>p.atrasadas));const nice=Math.ceil(mx/5/ (mx>50?10:1))*(mx>50?10:1)*5||5;
+  const x=i=>pl+(W-pl-pr)*(s.length===1?.5:i/(s.length-1)),y=v=>pt+(H-pt-pb)*(1-v/nice);
+  const path=k=>s.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
+  let g='';for(let i=0;i<=4;i++){const v=nice*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grade)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;}
+  const passo=Math.ceil(s.length/7);s.forEach((p,i)=>{if(i%passo===0||i===s.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${dataBR(p.data).slice(0,5)}</text>`;});
+  const ult=s[s.length-1];
+  $('#evo').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução diária das tarefas em atraso">${g}
+   <path d="${path('atrasadas')}" fill="none" stroke="var(--atraso)" stroke-width="2"/><path d="${path('multa')}" fill="none" stroke="var(--multa)" stroke-width="2"/>
+   <circle cx="${x(s.length-1)}" cy="${y(ult.atrasadas)}" r="4.5" fill="var(--atraso)" stroke="#fff" stroke-width="2"/>
+   <line id="cruz" y1="${pt}" y2="${H-pb}" stroke="var(--fraco)" stroke-dasharray="3 3" opacity="0"/>
+   <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent" id="area"/></svg>`;
+  const svg=$('#evo svg'),area=$('#area'),cruz=$('#cruz');
+  area.onmousemove=e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(s.length-1,Math.round((px-pl)/(W-pl-pr)*(s.length-1))));
+    cruz.setAttribute('x1',x(i));cruz.setAttribute('x2',x(i));cruz.setAttribute('opacity',1);
+    mostra(e,`<div class="t">${dataBR(s[i].data)}</div>${linhaTip('var(--atraso)','Em atraso',s[i].atrasadas)}${linhaTip('var(--multa)','Gerando multa',s[i].multa)}${linhaTip('#d9cfc2','Abertas',s[i].abertas)}`);};
+  area.onmouseleave=()=>{some();cruz.setAttribute('opacity',0);};
+}
+
+function tabela(pess){
+  const cols=[['nome','Pessoa'],['abertas','Abertas'],['atrasadas','Em atraso'],['multa','Multa'],['vence_7d','Vencem 7 dias'],['concl_mes','Concluídas no mês'],['prazo','No prazo']];
+  let l=pess.filter(p=>p.abertas||p.atrasadas||p.concl_mes).filter(p=>!busca||p.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(busca));
+  l.forEach(p=>p.prazo=p.concl_mes?pct(p.concl_mes-p.concl_mes_atraso,p.concl_mes):-1);
+  l.sort((a,b)=>{const c=ord.c;const v=c==='nome'?a.nome.localeCompare(b.nome):(a[c]-b[c]);return ord.asc?v:-v;});
+  const t=tot(l);
+  $('#tab').innerHTML=`<thead><tr>${cols.map(([c,r])=>`<th data-c="${c}" class="${ord.c===c?'ord'+(ord.asc?' asc':''):''}">${r}</th>`).join('')}</tr></thead><tbody>${
+    l.map((p,i)=>`<tr data-i="${i}"><td>${nomeCurto(p.nome)}<br><small>${[...p.deptos].join(' · ')}</small></td><td>${fmt(p.abertas)}</td>
+    <td><span class="pill ${p.atrasadas?'a':'z'}">${fmt(p.atrasadas)}</span></td><td><span class="pill ${p.multa?'m':'z'}">${fmt(p.multa)}</span></td>
+    <td>${fmt(p.vence_7d)}</td><td>${fmt(p.concl_mes)}</td><td>${p.prazo<0?'<small>—</small>':`<span class="prazo">${p.prazo}%<i><span style="width:${p.prazo}%"></span></i></span>`}</td></tr>`).join('')
+  }<tr class="total"><td>Total (${l.length} pessoas)</td><td>${fmt(t.abertas)}</td><td>${fmt(t.atrasadas)}</td><td>${fmt(t.multa)}</td><td>${fmt(t.vence_7d)}</td><td>${fmt(t.concl_mes)}</td><td>${t.concl_mes?pct(t.concl_mes-t.concl_mes_atraso,t.concl_mes)+'%':'—'}</td></tr></tbody>`;
+  $('#tab').querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.dataset.c;ord=ord.c===c?{c,asc:!ord.asc}:{c,asc:c==='nome'};tabela(pess);});
+  $('#tab').querySelectorAll('tbody tr[data-i]').forEach(tr=>tr.onclick=()=>detalhe(l[+tr.dataset.i]));
+}
+
+function detalhe(p){
+  const linhas=D.pessoa_departamento.filter(r=>r.pessoa===p.nome).sort((a,b)=>b.atrasadas-a.atrasadas||b.abertas-a.abertas);
+  const t=tot(linhas);const noPrazo=pct(t.concl_mes-t.concl_mes_atraso,t.concl_mes);
+  $('#pn').innerHTML=`<button class="btn fechar" id="fecha">Fechar ✕</button><h3>${nomeCurto(p.nome)}</h3><div style="color:var(--suave)">${cargo(p.nome)||'&nbsp;'}</div>
+   <div class="mini"><div><span>Em atraso</span><b style="color:var(--atraso)">${fmt(t.atrasadas)}</b></div><div><span>Gerando multa</span><b style="color:#8a5c12">${fmt(t.multa)}</b></div><div><span>Abertas</span><b>${fmt(t.abertas)}</b></div>
+   <div><span>Vencem hoje</span><b>${fmt(t.vence_hoje)}</b></div><div><span>Próx. 7 dias</span><b>${fmt(t.vence_7d)}</b></div><div><span>Concl. no mês</span><b>${fmt(t.concl_mes)}</b><small style="display:block;color:var(--fraco);font-size:11px">${noPrazo==null?'':noPrazo+'% no prazo'}</small></div></div>
+   <table><thead><tr><th>Departamento</th><th>Abertas</th><th>Atraso</th><th>Multa</th><th>Concl.</th></tr></thead><tbody>${linhas.map(r=>`<tr style="cursor:default"><td>${r.departamento}${+r.impedimento?`<br><small>${fmt(r.impedimento)} com impedimento</small>`:''}</td><td>${fmt(r.abertas)}</td><td><span class="pill ${+r.atrasadas?'a':'z'}">${fmt(r.atrasadas)}</span></td><td><span class="pill ${+r.multa?'m':'z'}">${fmt(r.multa)}</span></td><td>${fmt(r.concl_mes)}</td></tr>`).join('')}</tbody></table>
+   <p style="color:var(--fraco);font-size:12px;margin-top:16px">Retrato de ${dataBR(D.data)}. A lista tarefa a tarefa fica no Gestta (Relatórios → Tarefas por Colaborador).</p>`;
+  $('#lado').classList.add('on');$('#lado').setAttribute('aria-hidden','false');
+  $('#fecha').onclick=fecha;
+}
+function fecha(){$('#lado').classList.remove('on');$('#lado').setAttribute('aria-hidden','true');}
+$('#lado').onclick=e=>{if(e.target.id==='lado')fecha();};
+addEventListener('keydown',e=>{if(e.key==='Escape')fecha();});
+
+const dataBR=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
+
+function desenha(){
+  filtros();
+  const l=filtradas(),t=tot(l);
+  const pess=soma(l,'pessoa').sort((a,b)=>b.atrasadas-a.atrasadas||b.multa-a.multa||b.abertas-a.abertas);
+  $('#titulo').textContent=dep?`Tarefas · ${dep}`:'Tarefas da equipe';
+  kpis(t);leitura(t,pess);
+  const comAtraso=pess.filter(p=>p.atrasadas||p.multa);
+  barras($('#pessoas'),comAtraso.slice(0,limP),{rot:i=>nomeCurto(i.nome),sub:i=>[...i.deptos].join(' · '),clique:detalhe});
+  const bp=$('#maisP');bp.hidden=comAtraso.length<=12;bp.textContent=limP<comAtraso.length?`Ver todas as ${comAtraso.length} pessoas ▾`:'Ver menos ▴';bp.onclick=()=>{limP=limP<comAtraso.length?999:12;desenha();};
+  const deps=soma(D.pessoa_departamento,'departamento').filter(d=>d.atrasadas||d.multa).sort((a,b)=>b.atrasadas-a.atrasadas);
+  barras($('#deptos'),deps,{rot:i=>i.nome,sub:i=>`${fmt(i.abertas)} abertas`,clique:i=>{dep=dep===i.nome?'':i.nome;desenha();scrollTo({top:0,behavior:'smooth'});}});
+  $('#deptos').querySelectorAll('.br').forEach((b,n)=>b.classList.toggle('foco',deps[n].nome===dep));
+  const tipos=D.por_tipo_tarefa.filter(r=>!dep||r.departamento===dep).map(r=>({nome:r.tarefa,dep:r.departamento,abertas:+r.abertas,atrasadas:+r.atrasadas,multa:+r.multa}));
+  barras($('#tipos'),tipos.slice(0,limT),{rot:i=>i.nome,sub:i=>i.dep});
+  const bt=$('#maisT');bt.hidden=tipos.length<=10;bt.textContent=limT<tipos.length?`Ver todos os ${tipos.length} tipos ▾`:'Ver menos ▴';bt.onclick=()=>{limT=limT<tipos.length?999:10;desenha();};
+  evolucao();tabela(pess);
+}
+
+(async()=>{
+  try{D=await (await fetch('tarefas.json',{cache:'no-store'})).json();}catch(e){$('#leitura').textContent='Não consegui carregar os dados de tarefas.';return;}
+  D.evolucao_filtro=d=>d?(D.evolucao_por_depto[d]||[]):D.evolucao;
+  const at=new Date(D.atualizado_em);
+  $('#fonte').textContent=`Tarefas · atualizado em ${at.toLocaleDateString('pt-BR')} às ${at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+  $('#rodape').textContent=`${fmt(D.tarefas_lidas)} tarefas lidas (vencimentos ${D.janela_vencimentos}) · conferência ${Object.values(D.conferencia).every(Boolean)?'OK':'com divergência'}`;
+  let bt;$('#busca').oninput=e=>{clearTimeout(bt);bt=setTimeout(()=>{busca=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');tabela(soma(filtradas(),'pessoa'));},150);};
+  desenha();
+})();
+</script>
+</body>
+</html>

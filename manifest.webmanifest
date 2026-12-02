@@ -1,6 +1,6 @@
 {
- "name": "Painel Financeiro C&S",
- "short_name": "Gestão C&S",
+ "name": "Gestão C&S 360",
+ "short_name": "Gestão 360",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

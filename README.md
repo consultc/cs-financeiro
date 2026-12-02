@@ -1,4 +1,3 @@
-# Painel Financeiro C&S
+# Gestão C&S 360
 
-Distribuição criptografada do Painel Financeiro da Gestão da Canella & Santos. Os números estão em `payload.json`, cifrados (AES-256-GCM); só abrem com a senha da diretoria.
-Gerado pelo Lakehouse Financeiro C&S (atualização todo dia 15).
+Painel da diretoria da Canella & Santos. Financeiro: números em `payload.json`, cifrados (AES-256-GCM), só abrem com a senha. Tarefas: contagens por pessoa e departamento (Gestta), atualizadas todo dia às 9h.
