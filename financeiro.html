@@ -229,7 +229,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);fon
 @media print{header{position:static}#sair,.linha-tempo{display:none}}
 .abas{display:flex;gap:4px}.abas a{padding:7px 13px;border-radius:9px;text-decoration:none;color:var(--suave);font-size:13px;transition:all .15s}.abas a:hover{color:var(--vinho);background:#FBF7F0}.abas a.on{background:var(--vinho);color:#fff;box-shadow:0 4px 12px rgba(109,31,45,.25)}
 #login .volta{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--suave);text-decoration:none}#login .volta:hover{color:var(--vinho)}
-@media (max-width:640px){.abas a{padding:6px 9px;color:#f3dfe3}.abas a.on{background:#fff;color:var(--vinho)}}
+@media (max-width:640px){header .tit{display:none}header .abas{margin-left:auto}#sair{display:none}.abas a{padding:6px 8px;font-size:12px;color:#f3dfe3}.abas a.on{background:#fff;color:var(--vinho)}}
 </style>
 </head>
 <body>
@@ -252,7 +252,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 30px;color:var(--suave);fon
     <a href="./" title="Início"><img class="logo" src="logo.png" alt="Canella &amp; Santos"></a>
     <div class="sep"></div>
     <div class="tit"><b>Gestão C&amp;S 360</b><span id="fonte"></span></div>
-    <nav class="abas"><a class="on" href="financeiro.html">Financeiro</a><a href="tarefas.html">Tarefas</a></nav>
+    <nav class="abas"><a class="on" href="financeiro.html">Financeiro</a><a href="tarefas.html">Tarefas</a><a href="atendimento.html">Atendimento</a></nav>
     <button class="btn" id="sair" title="Sair e bloquear">Sair</button>
   </div>
   <nav class="linha-tempo" id="tempo" aria-label="Mês de referência"></nav>
