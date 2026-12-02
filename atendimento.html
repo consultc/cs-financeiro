@@ -135,10 +135,60 @@ tbody tr:hover{background:#FBF7F0}
 #tip .r i{width:10px;height:10px;border-radius:3px;display:inline-block}
 footer{max-width:1360px;margin:0 auto;padding:0 26px 34px;color:var(--fraco);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .vazio{color:var(--fraco);font-size:13px;padding:18px 6px;text-align:center}
+.crit-btn{display:inline-flex;align-items:center;gap:6px;border-color:var(--dourado);background:#FBF7F0}
+.crit-btn svg{width:15px;height:15px;stroke:var(--vinho);fill:none;stroke-width:2;stroke-linecap:round}
+.cod{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.03em;white-space:nowrap}
+.cod.n{background:#F8E5E8;color:#8E2236}.cod.p{background:#E2F2EA;color:#1F6B48}.cod.a{background:#F7EBD5;color:#7A5210}
+.prova{margin:3px 0;font-size:12.5px;line-height:1.4}
+.prova q{font-family:Georgia,serif;font-style:italic;color:#4a403a}
+.prova small{color:var(--fraco)}
+tr.clic{cursor:pointer}
+.ver{font-size:12px;color:var(--vinho);white-space:nowrap;font-weight:600}
+/* modal critérios */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(30,18,14,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.on{opacity:1;pointer-events:auto}
+.mc{background:#fff;border-radius:18px;max-width:860px;width:100%;padding:28px 32px 26px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
+.mc h2{color:var(--vinho);font-size:26px;margin:0 0 6px}
+.mc .lead{color:var(--suave);font-size:14.5px;margin:0 0 16px}
+.mc .fechar{position:absolute;right:20px;top:20px}
+.bloco{border:1px solid var(--linha);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.bloco.neg{border-color:#F0C9D0;background:#FFFBFB}.bloco.pos{border-color:#BFE1CD;background:#FAFDFB}
+.bloco h3{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:14px;margin:0 0 6px;color:var(--texto);display:flex;align-items:center;gap:8px}
+.bloco ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3a332e}
+.bloco li{margin:3px 0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ct td{text-align:left;vertical-align:top;font-size:13.5px;border-bottom:1px solid #f3e3e6;padding:8px 6px}
+.ct td:first-child{width:46px}
+.obs{font-size:12.5px;color:#8E2236;margin:8px 0 0}
+/* conversa */
+#lado{position:fixed;inset:0;z-index:55;display:flex;justify-content:flex-end;background:rgba(30,18,14,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+#lado.on{opacity:1;pointer-events:auto}
+#lado .pn{width:min(620px,100%);height:100%;background:#EFE9E1;box-shadow:-20px 0 50px rgba(0,0,0,.2);display:flex;flex-direction:column;transform:translateX(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#lado.on .pn{transform:none}
+.pn .cabc{background:#fff;padding:16px 20px 12px;border-bottom:1px solid var(--linha)}
+.pn .cabc h3{margin:0;color:var(--vinho);font-size:20px;padding-right:90px}
+.pn .cabc .fechar{position:absolute;right:16px;top:14px}
+.pn .cabc .meta{font-size:12.5px;color:var(--suave);margin-top:2px}
+.pn .provas{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.chat{flex:1;overflow-y:auto;padding:14px 16px 30px;display:flex;flex-direction:column;gap:6px}
+.dia-sep{align-self:center;font-size:11px;background:#fff;color:var(--suave);padding:3px 10px;border-radius:999px;margin:6px 0}
+.bal{max-width:80%;padding:7px 10px 5px;border-radius:12px;font-size:13.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.06);position:relative}
+.bal.C{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bal.E{align-self:flex-end;background:#F3E6E9;border-top-right-radius:4px}
+.bal .hr{display:block;text-align:right;font-size:10.5px;color:var(--fraco);margin-top:2px}
+.bal .au{display:block;font-size:10.5px;color:var(--vinho);font-weight:600;margin-bottom:2px}
+.bal.outra{opacity:.55}
+.bal.prova-on{outline:2px solid var(--neg);outline-offset:1px}
+.bal.prova-on:after{content:"prova";position:absolute;top:-9px;right:8px;font-size:9.5px;font-weight:700;text-transform:uppercase;background:var(--neg);color:#fff;padding:1px 6px;border-radius:999px;letter-spacing:.05em}
+.sist{align-self:center;font-size:11.5px;color:var(--suave);background:#E4DCD1;padding:3px 10px;border-radius:8px;max-width:90%;text-align:center}
+.espera{align-self:center;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;color:var(--suave);border:1px dashed var(--linha)}
+.espera.ruim{color:#8E2236;border-color:#E9AEB9;background:#FDF3F5}
 @media (max-width:1150px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g2b{grid-template-columns:1fr}}
 @media (max-width:640px){
  header .in{padding:8px 12px 4px;gap:8px}header .logo{height:30px}header .sep,header .tit>span{display:none}
  header .tit{display:none}header .abas{margin-left:auto}.abas a{padding:6px 8px;font-size:12px}#sair{display:none}
+ .crit-btn{position:fixed;right:12px;bottom:14px;z-index:20;box-shadow:0 8px 20px rgba(60,30,20,.25);background:#fff}
+ .mc{padding:22px 16px}.mc h2{font-size:21px;padding-right:80px}
  .barra2{padding:4px 12px 8px;gap:8px}main{padding:14px 12px 30px}.hero h1{font-size:26px}
  .sent{grid-template-columns:1fr 1fr 1fr;gap:8px}.sc{padding:12px 10px}.sc .n{font-size:30px}.sc .topo{font-size:10px;letter-spacing:.04em}.sc .ic{display:none}
  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}.lp{grid-template-columns:100px 1fr 50px;gap:6px}
@@ -167,6 +217,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 34px;color:var(--fraco);fon
     <div class="sep"></div>
     <div class="tit"><b>Gestão C&amp;S 360</b><span id="fonte">Atendimento WhatsApp</span></div>
     <nav class="abas"><a href="financeiro.html">Financeiro</a><a href="tarefas.html">Tarefas</a><a class="on" href="atendimento.html">Atendimento</a></nav>
+    <button class="btn crit-btn" id="abreCrit" title="Como classificamos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Critérios</button>
     <button class="btn" id="sair" title="Sair e bloquear">Sair</button>
   </div>
   <div class="barra2">
@@ -190,12 +241,12 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 34px;color:var(--fraco);fon
         <div class="linhas" id="porAtendente"></div>
       </div>
       <div class="card">
-        <div class="cab"><div><h2>Dia a dia</h2><small id="subDia">Atendimentos encerrados por dia</small></div></div>
+        <div class="cab"><div><h2>Dia a dia</h2><small id="subDia">Conversas encerradas por dia</small></div></div>
         <div id="diaDia"></div>
       </div>
     </div>
     <div class="card" style="margin-bottom:16px">
-      <div class="cab"><div><h2 id="tituloLista">Atendimentos negativos</h2><small>O que puxou para baixo: palavras do cliente e sinais do atendimento</small></div>
+      <div class="cab"><div><h2 id="tituloLista">Conversas negativas</h2><small id="subLista">Cada uma com a prova do critério · clique para ler a conversa completa</small></div>
         <div class="seg" id="segLista"><button data-c="Negativo" class="on">Negativos</button><button data-c="Positivo">Positivos</button><button data-c="Neutro">Neutros</button></div></div>
       <div class="rolagem"><table id="lista"></table></div>
     </div>
@@ -222,15 +273,80 @@ footer{max-width:1360px;margin:0 auto;padding:0 26px 34px;color:var(--fraco);fon
         <div class="rolagem"><table id="tabTempo"></table></div>
       </div>
       <div class="card">
-        <div class="cab"><div><h2>Piores esperas</h2><small>Atendimentos com a maior espera do cliente</small></div></div>
+        <div class="cab"><div><h2>Piores esperas</h2><small>Conversas com a maior espera do cliente</small></div></div>
         <div class="rolagem"><table id="piores"></table></div>
       </div>
     </div>
   </section>
 </main>
-<footer><span id="rodape"></span><span>Fonte: Onvio Messenger (Gestta) · classificação automática, revisável pela diretoria</span></footer>
+<footer><span id="rodape"></span><span>Fonte: Onvio Messenger (Gestta) · critérios objetivos com prova · <a href="#" id="abreCrit2">ver critérios</a></span></footer>
 </div>
 <div id="tip"></div>
+
+<!-- critérios -->
+<div class="modal" id="modal" aria-hidden="true"><div class="mc" role="dialog" aria-labelledby="mTit">
+  <button class="btn fechar" data-fecha>Fechar ✕</button>
+  <h2 id="mTit">Como classificamos cada conversa</h2>
+  <p class="lead">Regras objetivas, aplicadas igual para todos e com <b>prova guardada</b> (a mensagem e o horário). Nada é "achismo" de computador: se a regra não tem prova, a conversa não é negativa.</p>
+  <div class="bloco">
+    <h3>1. O que é avaliado</h3>
+    <ul>
+      <li><b>Conversa</b> = todo o atendimento de um cliente, mesmo que passe por transferências (o Gestta abre um registro novo a cada transferência; aqui eles são juntados).</li>
+      <li>Ficam de fora: atendimentos marcados como <b>Desconsiderado</b> pela equipe e conversas internas (EQUIPE C&amp;S, Central de Atendimento).</li>
+      <li>Avisos internos de transferência e ecos de mensagens da própria C&amp;S não contam como resposta.</li>
+    </ul>
+  </div>
+  <div class="bloco">
+    <h3>2. Tempo de resposta (SLA)</h3>
+    <ul>
+      <li><b>Meta: responder em até <span class="v-sla">15</span> minutos</b>, contados só em horário comercial (<span class="v-hor">8h–18h, seg a sex</span>). Uma mensagem às 17h50 respondida às 8h05 do dia seguinte = 15 min.</li>
+      <li>O relógio começa na 1ª mensagem do cliente que pede resposta e para na próxima mensagem do escritório para ele, mesmo que em outro registro.</li>
+      <li><b>Não abrem o relógio:</b> confirmações de quem já está sendo atendido ("ok", "pode ser", "sim", "obrigado", emojis) e arquivos/imagens sem texto. <b>Abrem:</b> perguntas, pedidos, saudação de quem ainda não foi atendido e áudios.</li>
+      <li>Cada espera é atribuída a <b>quem respondeu</b> (em transferências, quem só encerrou não é punido).</li>
+    </ul>
+  </div>
+  <div class="bloco neg">
+    <h3><span class="dot" style="background:var(--neg)"></span>3. Negativo: basta UMA falha crítica comprovada</h3>
+    <table class="ct"><tbody>
+      <tr><td><span class="cod n">N1</span></td><td><b>Cliente sem resposta</b><br>O cliente perguntou/pediu algo e o atendimento foi encerrado sem nenhuma resposta do escritório.</td></tr>
+      <tr><td><span class="cod n">N2</span></td><td><b>Insatisfação explícita</b><br>O cliente escreveu uma reclamação ou irritação clara, de uma lista fechada de expressões fortes: "absurdo", "descaso", "péssimo", "ninguém responde", "sem retorno", "já pedi", "pela segunda vez", "tá demorando", "trocar de contador", "cancelar o contrato", "Procon", 😡… Palavras do dia a dia de contabilidade (multa, erro, problema, cancelamento de nota) <b>não</b> contam.</td></tr>
+      <tr><td><span class="cod n">N3</span></td><td><b>Cliente precisou cobrar</b><br>Com a espera já acima de <span class="v-sla">15</span> min, o cliente mandou uma cobrança: "??", "oi", "alguém?", "algum retorno?", "conseguiu ver?".</td></tr>
+      <tr><td><span class="cod n">N4</span></td><td><b>Espera crítica</b><br>O cliente pediu algo e esperou mais de <span class="v-crit">60</span> min úteis (4× a meta) pela resposta.</td></tr>
+    </tbody></table>
+    <p class="obs">Falha crítica prevalece: mesmo que o cliente agradeça no final, se precisou cobrar ou esperou mais de 1 hora, a experiência foi negativa.</p>
+  </div>
+  <div class="bloco pos">
+    <h3><span class="dot" style="background:var(--pos)"></span>4. Positivo: TODAS as condições</h3>
+    <ul>
+      <li>Nenhuma falha crítica (N1 a N4);</li>
+      <li>todas as esperas dentro dos <span class="v-sla">15</span> min;</li>
+      <li>nada ficou pendente;</li>
+      <li>e o cliente demonstrou <b>satisfação explícita depois de ser atendido</b> (<span class="cod p">P1</span>): agradecimento, elogio ou confirmação de que resolveu ("obrigada", "perfeito", "deu certo", 👍🙏). Não vale depois de "não" ("não deu certo").</li>
+    </ul>
+  </div>
+  <div class="bloco">
+    <h3><span class="dot" style="background:var(--neu)"></span>5. Neutro: o resto</h3>
+    <ul>
+      <li>Atendido sem falha crítica, mas sem manifestação clara de satisfação.</li>
+      <li>Alertas que aparecem nos neutros: <span class="cod a">A1</span> espera entre <span class="v-sla">15</span> e <span class="v-crit">60</span> min sem reação do cliente; <span class="cod a">A2</span> cliente mandou áudio (o conteúdo do áudio não é lido).</li>
+    </ul>
+  </div>
+  <div class="bloco">
+    <h3>6. Base e revisão</h3>
+    <ul>
+      <li>Baseado em práticas de mercado de centrais de atendimento (normas como ISO 18295 e COPC, e scorecards de qualidade): tempo de 1ª resposta e de espera, resolução sem abandono, esforço do cliente e manifestação explícita de satisfação ou insatisfação.</li>
+      <li>Toda conversa negativa traz a conversa completa e as mensagens que comprovam o critério destacadas.</li>
+      <li>Se a diretoria discordar de algum caso, a correção é registrada e passa a valer (aparece como "revisado").</li>
+    </ul>
+  </div>
+  <div class="bloco">
+    <h3>7. Conferência da coleta</h3>
+    <div id="coletaTab"></div>
+  </div>
+</div></div>
+
+<!-- conversa completa -->
+<aside id="lado" aria-hidden="true"><div class="pn" id="pn"></div></aside>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -257,16 +373,23 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 const nomeCurto=s=>(s||'').split(' - ')[0].trim();
 const dataBR=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
 const minTxt=m=>m==null?'—':m<1?'< 1 min':m<60?Math.round(m)+' min':(Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0'));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hBR=iso=>new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+const dBR=iso=>new Date(iso).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});
 const COR={Positivo:'var(--pos)',Neutro:'var(--neu)',Negativo:'var(--neg)'};
 const ICO={Positivo:'<path d="M5 12l5 5L20 7"/>',Neutro:'<path d="M6 12h12"/>',Negativo:'<path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/>'};
 const tip=$('#tip');
 function mostra(e,h){tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px';}
 function some(){tip.style.opacity=0;}
 const lt=(c,r,v)=>`<div class="r"><span><i style="background:${c}"></i>${r}</span><b>${v}</b></div>`;
+const crits=c=>(c.criterios||'').split(',').filter(Boolean);
+const semResp=c=>crits(c).includes('N1');
+const codCls=k=>k[0]==='N'?'n':k[0]==='P'?'p':'a';
 
-let D,per=1,quem='',cat='',visao='geral',lista='Negativo';
+let D,per=1,quem='',visao='geral',lista='Negativo';
 function iniciar(dados){
   D=dados;$('#login').hidden=true;$('#app').hidden=false;
+  const R=D.regras;document.querySelectorAll('.v-sla').forEach(e=>e.textContent=R.sla_min);document.querySelectorAll('.v-crit').forEach(e=>e.textContent=R.critica_min);document.querySelectorAll('.v-hor').forEach(e=>e.textContent=R.horario);
   const per0=[[1,'Último dia'],[7,'7 dias'],[30,'30 dias'],[0,'Tudo']];
   $('#periodo').innerHTML=per0.map(([v,r])=>`<button data-p="${v}" class="${v===per?'on':''}">${r}</button>`).join('');
   $('#periodo').querySelectorAll('button').forEach(b=>b.onclick=()=>{per=+b.dataset.p;$('#periodo').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));desenha();});
@@ -274,14 +397,21 @@ function iniciar(dados){
   $('#segLista').querySelectorAll('button').forEach(b=>b.onclick=()=>{lista=b.dataset.c;$('#segLista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));desenha();});
   const at=new Date(D.atualizado_em);
   $('#fonte').textContent=`Atendimento · atualizado em ${at.toLocaleDateString('pt-BR')} às ${at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
-  $('#rodape').textContent=`Limite de espera: ${D.regras.limite_espera_min} min em horário comercial (${D.regras.horario})`;
+  const okColeta=D.coleta.every(c=>c.ok);
+  $('#rodape').innerHTML=`Meta de resposta: ${R.sla_min} min (${R.horario}) · coleta ${okColeta?'conferida ✓':'<b style="color:var(--neg)">com divergência</b>'} · critérios v${D.versao}`;
+  $('#coletaTab').innerHTML=`<table><thead><tr><th class="e">Dia</th><th>No Gestta</th><th>Coletados</th><th>Mensagens</th><th>Duplicados</th><th>Falhas</th><th class="e">Situação</th></tr></thead><tbody>${D.coleta.slice(-14).reverse().map(c=>`<tr><td class="e">${dataBR(c.dia)}</td><td>${fmt(c.lista_gestta)}</td><td>${fmt(c.coletados)}</td><td>${fmt(c.mensagens)}</td><td>${c.duplicados}</td><td>${c.falhas_api}</td><td class="e">${c.ok?'<span class="cod p">conferido</span>':'<span class="cod n">divergente</span>'}</td></tr>`).join('')}</tbody></table>
+    <p style="font-size:12.5px;color:var(--suave);margin:8px 0 0">Conferências: total do Gestta = coletados; sem duplicados; sem falha de leitura; toda mensagem dentro do horário do seu atendimento; histórico de mensagens sem paginação (vem completo). Fora da avaliação: ${fmt(D.ignorados.desconsiderado)} desconsiderados e ${fmt(D.ignorados.interno)} internos.</p>`;
+  const abre=e=>{e&&e.preventDefault();$('#modal').classList.add('on');$('#modal').setAttribute('aria-hidden','false');};
+  $('#abreCrit').onclick=abre;$('#abreCrit2').onclick=abre;
+  $('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.dataset.fecha!==undefined)fechaModal();};
   desenha();
 }
+function fechaModal(){$('#modal').classList.remove('on');$('#modal').setAttribute('aria-hidden','true');}
+addEventListener('keydown',e=>{if(e.key==='Escape'){fechaModal();fechaLado();}});
 function diasSel(){const d=D.dias;return per===0?d:d.slice(-per);}
-function filtrados(){const ds=new Set(diasSel());return D.atendimentos.filter(a=>ds.has(a.dia)&&(!quem||a.atendente===quem));}
+function filtrados(){const ds=new Set(diasSel());return D.conversas.filter(a=>ds.has(a.dia)&&(!quem||a.atendente===quem));}
 function esperasSel(){const ds=new Set(diasSel());return D.esperas.filter(e=>ds.has(e[0])&&(!quem||e[2]===quem));}
 function rotPeriodo(){const d=diasSel();return d.length===1?dataBR(d[0]):`${dataBR(d[0])} a ${dataBR(d[d.length-1])}`;}
-
 function desenha(){
   $('#filtroAtivo').innerHTML=quem?`<span class="filtro-ativo">${nomeCurto(quem)} <button title="Limpar">×</button></span>`:'';
   if(quem)$('#filtroAtivo button').onclick=()=>{quem='';desenha();};
@@ -289,83 +419,110 @@ function desenha(){
 }
 
 /* ---------- visão geral ---------- */
+function provas(c,soN){return (c.ev||[]).filter(e=>soN?e.c[0]==='N':e.c[0]!=='A'||!soN).slice(0,4).map(e=>`<div class="prova"><span class="cod ${codCls(e.c)}">${e.c}</span> <small>${e.t.slice(6)}</small> <q>${esc(e.txt.length>140?e.txt.slice(0,140)+'…':e.txt)}</q> <small>· ${esc(e.info)}</small></div>`).join('');}
 function geral(){
   const L=filtrados(),n=L.length,c={Positivo:0,Neutro:0,Negativo:0};L.forEach(a=>c[a.categoria]++);
-  const semResp=L.filter(a=>a.sem_resposta).length,acima=L.filter(a=>a.esperas_acima_limite>0).length;
+  const sr=L.filter(semResp).length,acima=L.filter(a=>a.esperas_acima_sla>0).length,R=D.regras;
   $('#titulo').textContent=(quem?nomeCurto(quem)+' · ':'')+'Atendimento · '+rotPeriodo();
-  $('#leitura').innerHTML=n?`<b>${fmt(n)} atendimentos</b> no WhatsApp: <b style="color:var(--pos)">${fmt(c.Positivo)} positivos</b>, ${fmt(c.Neutro)} neutros e <b style="color:var(--neg)">${fmt(c.Negativo)} negativos</b>.`+
-    (semResp?` ${fmt(semResp)} terminaram com o cliente <b>sem resposta</b>`:'')+(acima?`${semResp?' e':''} ${fmt(acima)} tiveram espera acima de ${D.regras.limite_espera_min} min.`:'.'):'Sem atendimentos no período.';
+  $('#leitura').innerHTML=n?`<b>${fmt(n)} conversas</b> no WhatsApp: <b style="color:var(--pos)">${fmt(c.Positivo)} positivas</b>, ${fmt(c.Neutro)} neutras e <b style="color:var(--neg)">${fmt(c.Negativo)} negativas</b>.`+
+    (sr?` ${fmt(sr)} terminaram com o cliente <b>sem resposta</b>`:'')+(acima?`${sr?' e':''} ${fmt(acima)} tiveram espera acima de ${R.sla_min} min.`:'.'):'Sem conversas no período.';
+  const sub={Positivo:'cliente satisfeito, tudo no prazo',Neutro:'atendido, sem falha crítica',Negativo:'com falha crítica comprovada'};
   $('#sent').innerHTML=['Positivo','Neutro','Negativo'].map(k=>`<div class="sc${lista===k?' on':''}" data-k="${k}" style="--c:${COR[k]}"><div class="topo"><span class="ic"><svg viewBox="0 0 24 24">${ICO[k]}</svg></span>${k}</div>
-    <div class="n">${fmt(c[k])}</div><div class="p"><b>${pct(c[k],n)}%</b> dos atendimentos</div></div>`).join('');
-  $('#sent').querySelectorAll('.sc').forEach(s=>s.onclick=()=>{lista=s.dataset.k;$('#segLista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===lista));geral();$('#lista').scrollIntoView({behavior:'smooth',block:'center'});});
+    <div class="n">${fmt(c[k])}</div><div class="p"><b>${pct(c[k],n)}%</b> · ${sub[k]}</div></div>`).join('');
+  $('#sent').querySelectorAll('.sc').forEach(s=>s.onclick=()=>{lista=s.dataset.k;$('#segLista').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===lista));geral();$('#lista').scrollIntoView({behavior:'smooth',block:'start'});});
   $('#faixa').innerHTML=['Positivo','Neutro','Negativo'].filter(k=>c[k]).map(k=>`<div style="flex:${c[k]};background:${COR[k]}" title="${k}: ${c[k]}"></div>`).join('');
-  // por atendente
-  const pa={};D.atendimentos.filter(a=>new Set(diasSel()).has(a.dia)).forEach(a=>{const p=pa[a.atendente]||(pa[a.atendente]={nome:a.atendente,dep:a.departamento,Positivo:0,Neutro:0,Negativo:0,n:0});p[a.categoria]++;p.n++;});
+  const ds=new Set(diasSel());const pa={};D.conversas.filter(a=>ds.has(a.dia)).forEach(a=>{const p=pa[a.atendente]||(pa[a.atendente]={nome:a.atendente,dep:a.departamento,Positivo:0,Neutro:0,Negativo:0,n:0});p[a.categoria]++;p.n++;});
   const arr=Object.values(pa).sort((a,b)=>b.n-a.n);const mx=Math.max(1,...arr.map(p=>p.n));
   $('#porAtendente').innerHTML=arr.map((p,i)=>`<div class="lp${p.nome===quem?' on':''}" data-i="${i}"><div class="nm">${nomeCurto(p.nome)}<small>${p.dep||''}</small></div>
     <div class="pilha" style="width:${p.n/mx*100}%">${['Positivo','Neutro','Negativo'].filter(k=>p[k]).map(k=>`<div style="flex:${p[k]};background:${COR[k]};animation-delay:${i*30}ms"></div>`).join('')}</div>
-    <div class="num"><b>${p.n}</b>${p.Negativo?` · <span style="color:var(--neg)">${p.Negativo}</span>`:''}</div></div>`).join('')||'<div class="vazio">Sem atendimentos.</div>';
+    <div class="num"><b>${p.n}</b>${p.Negativo?` · <span style="color:var(--neg)">${p.Negativo}</span>`:''}</div></div>`).join('')||'<div class="vazio">Sem conversas.</div>';
   $('#porAtendente').querySelectorAll('.lp').forEach(el=>{const p=arr[+el.dataset.i];
-    el.onmousemove=e=>mostra(e,`<div class="t">${p.nome}</div>${lt('var(--pos)','Positivos',p.Positivo)}${lt('var(--neu)','Neutros',p.Neutro)}${lt('var(--neg)','Negativos',p.Negativo)}<div style="margin-top:5px;color:#C9A46A;font-size:11px">${pct(p.Positivo,p.n)}% positivos · clique para filtrar</div>`);
+    el.onmousemove=e=>mostra(e,`<div class="t">${p.nome}</div>${lt('var(--pos)','Positivas',p.Positivo)}${lt('var(--neu)','Neutras',p.Neutro)}${lt('var(--neg)','Negativas',p.Negativo)}<div style="margin-top:5px;color:#C9A46A;font-size:11px">Conversas encerradas por esta pessoa · clique para filtrar</div>`);
     el.onmouseleave=some;el.onclick=()=>{some();quem=quem===p.nome?'':p.nome;desenha();};});
-  // dia a dia
   const dias=diasSel();const pd=dias.map(d=>{const x={d,Positivo:0,Neutro:0,Negativo:0};L.filter(a=>a.dia===d).forEach(a=>x[a.categoria]++);x.n=x.Positivo+x.Neutro+x.Negativo;return x;});
-  if(pd.length<2){const x=pd[0]||{n:0};$('#diaDia').innerHTML=`<div class="vazio" style="padding:30px 6px"><div style="font-size:32px;font-weight:600;color:var(--texto)">${fmt(x.n)}</div>atendimentos em ${dataBR(dias[0])}<br>${pct(x.Positivo,x.n)}% positivos · ${pct(x.Negativo,x.n)}% negativos<br><br>O gráfico diário ganha forma a partir da próxima carga (9h).</div>`;}
+  if(pd.length<2){const x=pd[0]||{n:0};$('#diaDia').innerHTML=`<div class="vazio" style="padding:30px 6px"><div style="font-size:32px;font-weight:600;color:var(--texto)">${fmt(x.n)}</div>conversas em ${dataBR(dias[0])}<br>${pct(x.Positivo,x.n)}% positivas · ${pct(x.Negativo,x.n)}% negativas<br><br>O gráfico diário ganha forma a partir da próxima carga (9h).</div>`;}
   else{const m2=Math.max(1,...pd.map(x=>x.n));const ult=pd.slice(-31);
     $('#diaDia').innerHTML=`<div class="colunas">${ult.map((x,i)=>`<div class="cl" data-i="${i}">${['Positivo','Neutro','Negativo'].filter(k=>x[k]).map(k=>`<div style="height:${x[k]/m2*100}%;background:${COR[k]}"></div>`).join('')}</div>`).join('')}</div>
       <div class="eixo">${ult.map((x,i)=>`<span>${i%Math.ceil(ult.length/8)===0||i===ult.length-1?dataBR(x.d).slice(0,5):''}</span>`).join('')}</div>`;
-    $('#diaDia').querySelectorAll('.cl').forEach(el=>{const x=ult[+el.dataset.i];el.onmousemove=e=>mostra(e,`<div class="t">${dataBR(x.d)}</div>${lt('var(--pos)','Positivos',x.Positivo)}${lt('var(--neu)','Neutros',x.Neutro)}${lt('var(--neg)','Negativos',x.Negativo)}`);el.onmouseleave=some;});}
-  // lista
-  const sel=L.filter(a=>a.categoria===lista).sort((a,b)=>lista==='Positivo'?b.score-a.score:a.score-b.score||b.dia.localeCompare(a.dia));
-  $('#tituloLista').textContent=`Atendimentos ${lista.toLowerCase()}s`+(sel.length?` (${sel.length})`:'');
-  $('#lista').innerHTML=sel.length?`<thead><tr><th class="e">Quando</th><th class="e">Cliente / contato</th><th class="e">Atendente</th><th class="e">Por quê</th><th>Maior espera</th></tr></thead><tbody>${
-    sel.slice(0,80).map(a=>`<tr><td class="e">${dataBR(a.dia).slice(0,5)}<br><small>${String(a.hora).padStart(2,'0')}h</small></td><td class="e">${a.contato||'—'}${a.trecho?`<div class="trecho">“${esc(a.trecho)}”</div>`:''}</td>
-      <td class="e">${nomeCurto(a.atendente)}<br><small>${a.departamento||''}</small></td><td class="e">${(a.motivos||'').split('; ').filter(Boolean).map(m=>`<span class="tag ${/espera|sem resposta/.test(m)?'r':''}">${m}</span>`).join('')||'<small>—</small>'}</td>
-      <td>${a.maior_espera_min!=null?`<span style="color:${a.maior_espera_min>D.regras.limite_espera_min?'var(--neg)':'inherit'}">${minTxt(a.maior_espera_min)}</span>`:'—'}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td class="vazio">Nenhum atendimento ${lista.toLowerCase()} no período.</td></tr></tbody>`;
+    $('#diaDia').querySelectorAll('.cl').forEach(el=>{const x=ult[+el.dataset.i];el.onmousemove=e=>mostra(e,`<div class="t">${dataBR(x.d)}</div>${lt('var(--pos)','Positivas',x.Positivo)}${lt('var(--neu)','Neutras',x.Neutro)}${lt('var(--neg)','Negativas',x.Negativo)}`);el.onmouseleave=some;});}
+  // lista com prova
+  const sel=L.filter(a=>a.categoria===lista).sort((a,b)=>b.dia.localeCompare(a.dia)||(b.maior_espera_min||0)-(a.maior_espera_min||0));
+  $('#tituloLista').textContent=`Conversas ${lista.toLowerCase()}s`+(sel.length?` (${sel.length})`:'');
+  $('#subLista').textContent=lista==='Negativo'?'Cada uma com a prova do critério · clique para ler a conversa completa':lista==='Positivo'?'Satisfação explícita do cliente, tudo dentro do prazo':'Atendidas sem falha crítica · alertas de prazo aparecem aqui';
+  $('#lista').innerHTML=sel.length?`<thead><tr><th class="e">Quando</th><th class="e">Cliente / contato</th><th class="e">Atendente</th><th class="e">Critérios e prova</th><th>Maior espera</th></tr></thead><tbody>${
+    sel.slice(0,120).map((a,i)=>`<tr class="${lista==='Negativo'?'clic':''}" data-id="${a.id}"><td class="e">${dataBR(a.dia).slice(0,5)}<br><small>${String(a.hora).padStart(2,'0')}h</small></td>
+      <td class="e">${esc(a.contato)||'—'}${a.corrigido?' <span class="tag">revisado</span>':''}${lista==='Negativo'?'<br><span class="ver">Ver conversa completa →</span>':''}</td>
+      <td class="e">${nomeCurto(a.atendente)}${a.registros>1?`<br><small>${esc(a.atendentes.split(' → ').map(nomeCurto).join(' → '))}</small>`:`<br><small>${a.departamento||''}</small>`}</td>
+      <td class="e">${provas(a,lista==='Negativo')||crits(a).map(k=>`<span class="cod ${codCls(k)}">${k}</span>`).join(' ')||'<small>sem alertas</small>'}</td>
+      <td>${a.maior_espera_min!=null?`<span style="color:${a.maior_espera_min>D.regras.sla_min?'var(--neg)':'inherit'}">${minTxt(a.maior_espera_min)}</span>`:'—'}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td class="vazio">Nenhuma conversa ${lista.toLowerCase()} no período.</td></tr></tbody>`;
+  $('#lista').querySelectorAll('tr.clic').forEach(tr=>tr.onclick=()=>conversa(tr.dataset.id));
 }
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- conversa completa ---------- */
+function conversa(id){
+  const c=D.conversas.find(x=>x.id===id),msgs=D.detalhes[id];if(!c||!msgs)return;
+  let html='',dia='',pend=null;
+  for(const m of msgs){const [t,d,interna,autor,ct,txt,desta,prova]=m;
+    const dd=dBR(t);if(dd!==dia){html+=`<div class="dia-sep">${dd}</div>`;dia=dd;}
+    if(interna){html+=`<div class="sist">${esc(txt)} · ${hBR(t)}</div>`;continue;}
+    if(d==='C'&&pend===null)pend=t;
+    if(d==='E'&&pend!==null){const min=(new Date(t)-new Date(pend))/6e4;if(min>=1)html+=`<div class="espera${min>D.regras.sla_min?' ruim':''}">⏱ cliente esperou ${minTxt(min)} (relógio corrido)</div>`;pend=null;}
+    let corpo;
+    if(ct==='AUDIO')corpo=`🎤 <a href="${esc(txt)}" target="_blank" rel="noopener">Áudio</a>`;
+    else if(ct==='LINK'||/^https?:\/\/\S+$/.test(txt.trim()))corpo=`📎 <a href="${esc(txt.trim())}" target="_blank" rel="noopener">Arquivo</a>`;
+    else corpo=esc(txt);
+    html+=`<div class="bal ${d}${desta?'':' outra'}${prova?' prova-on':''}">${d==='E'&&autor?`<span class="au">${esc(nomeCurto(autor))}</span>`:''}${corpo}<span class="hr">${hBR(t)}</span></div>`;}
+  if(pend!==null)html+=`<div class="espera ruim">⏱ sem resposta do escritório até o encerramento</div>`;
+  $('#pn').innerHTML=`<div class="cabc" style="position:relative"><button class="btn fechar" id="fechaLado">Fechar ✕</button>
+    <h3>${esc(c.contato)}</h3><div class="meta">${dataBR(c.dia)} · ${esc(c.atendentes.split(' → ').map(nomeCurto).join(' → '))} · <span class="pill Negativo">Negativo</span></div>
+    <div class="provas">${provas(c,true)}</div>
+    <div class="meta" style="margin-top:6px">Mensagens apagadas = outra conversa do mesmo cliente no dia · contorno vermelho = prova do critério</div></div>
+    <div class="chat">${html}</div>`;
+  $('#lado').classList.add('on');$('#lado').setAttribute('aria-hidden','false');
+  $('#fechaLado').onclick=fechaLado;
+  const p=$('#pn .prova-on');if(p)setTimeout(()=>p.scrollIntoView({block:'center',behavior:'smooth'}),250);
+}
+function fechaLado(){$('#lado').classList.remove('on');$('#lado').setAttribute('aria-hidden','true');}
+$('#lado').onclick=e=>{if(e.target.id==='lado')fechaLado();};
 
 /* ---------- tempo de resposta ---------- */
 function mediana(v){if(!v.length)return null;const s=[...v].sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
 function p90(v){if(!v.length)return null;const s=[...v].sort((a,b)=>a-b);return s[Math.min(s.length-1,Math.floor(.9*s.length))];}
 function tempo(){
-  const L=filtrados(),E=esperasSel(),lim=D.regras.limite_espera_min;
-  const acima=E.filter(e=>e[4]),semResp=L.filter(a=>a.sem_resposta).length,atdAcima=L.filter(a=>a.esperas_acima_limite>0).length;
+  const L=filtrados(),E=esperasSel(),lim=D.regras.sla_min;
+  const acima=E.filter(e=>e[4]),sr=L.filter(semResp).length,atdAcima=L.filter(a=>a.esperas_acima_sla>0).length;
   const prim=L.map(a=>a.primeira_resposta_min).filter(v=>v!=null),ws=E.filter(e=>!e[5]).map(e=>e[3]);
   $('#titulo2').textContent=(quem?nomeCurto(quem)+' · ':'')+'Tempo de resposta · '+rotPeriodo();
-  $('#leitura2').innerHTML=`Regra da casa: <b>nenhum cliente esperando mais de ${lim} minutos</b> em horário comercial. No período, o cliente mandou mensagem e esperou resposta <b>${fmt(E.length)} vezes</b>; em <b style="color:var(--neg)">${fmt(acima.length)}</b> passou do limite.`;
-  $('#alerta').innerHTML=acima.length||semResp?`<div class="alerta"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>${fmt(atdAcima)} de ${fmt(L.length)} atendimentos (${pct(atdAcima,L.length)}%)</b> tiveram cliente esperando mais de ${lim} min${semResp?` e <b>${fmt(semResp)}</b> terminaram sem resposta`:''}.</span></div>`
+  $('#leitura2').innerHTML=`Meta da casa: <b>responder o cliente em até ${lim} minutos</b> em horário comercial. No período, o cliente esperou resposta <b>${fmt(E.length)} vezes</b>; em <b style="color:var(--neg)">${fmt(acima.length)}</b> passou da meta.`;
+  $('#alerta').innerHTML=acima.length||sr?`<div class="alerta"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>${fmt(atdAcima)} de ${fmt(L.length)} conversas (${pct(atdAcima,L.length)}%)</b> tiveram cliente esperando mais de ${lim} min${sr?` e <b>${fmt(sr)}</b> terminaram sem resposta`:''}.</span></div>`
     :`<div class="alerta ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Nenhum cliente esperou mais de ${lim} min no período. 👏</span></div>`;
   const k=[['Esperas acima de '+lim+' min',fmt(acima.length),'var(--neg)',`${pct(acima.length,E.length)}% de ${fmt(E.length)} esperas`],
-    ['Atendimentos afetados',fmt(atdAcima),'var(--neg)',`${pct(atdAcima,L.length)}% do total`],
-    ['Ficaram sem resposta',fmt(semResp),'var(--alerta)','cliente falou por último'],
+    ['Conversas afetadas',fmt(atdAcima),'var(--neg)',`${pct(atdAcima,L.length)}% do total`],
+    ['Ficaram sem resposta',fmt(sr),'var(--alerta)','pedido sem resposta (N1)'],
     ['1ª resposta (mediana)',minTxt(mediana(prim)),'var(--petroleo)',`90% em até ${minTxt(p90(prim))}`],
     ['Espera típica',minTxt(mediana(ws)),'var(--petroleo)','mediana de todas as esperas'],
-    ['Maior espera',minTxt(Math.max(0,...E.map(e=>e[3]))),'var(--vinho)','em horário comercial']];
+    ['Maior espera',minTxt(E.length?Math.max(...E.map(e=>e[3])):null),'var(--vinho)','em horário comercial']];
   $('#kpis').innerHTML=k.map(([r,v,c,s])=>`<div class="kpi" style="--c:${c}"><div class="rot">${r}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join('');
-  // histograma
-  const fx=[[0,2,'até 2'],[2,5,'2–5'],[5,10,'5–10'],[10,30,'10–30'],[30,60,'30–60'],[60,1e9,'+60']];
-  const h=fx.map(([a,b,r])=>({r,a,n:E.filter(e=>e[3]>a&&e[3]<=b||(a===0&&e[3]===0)).length}));const mh=Math.max(1,...h.map(x=>x.n));
+  const fx=[[0,2,'até 2'],[2,5,'2–5'],[5,lim,'5–'+lim],[lim,30,lim+'–30'],[30,60,'30–60'],[60,1e9,'+60']];
+  const h=fx.map(([a,b,r])=>({r,a,n:E.filter(e=>(a===0?e[3]>=0:e[3]>a)&&e[3]<=b).length}));const mh=Math.max(1,...h.map(x=>x.n));
   $('#histo').innerHTML=`<div class="colunas">${h.map((x,i)=>`<div class="cl" data-i="${i}"><div style="height:${x.n/mh*100}%;background:${x.a>=lim?'var(--neg)':'var(--pos)'};animation-delay:${i*50}ms"></div></div>`).join('')}</div>
     <div class="eixo">${h.map(x=>`<span>${x.r} min</span>`).join('')}</div>
-    <div class="legenda" style="margin-top:8px"><span><i style="background:var(--pos)"></i>Dentro do limite</span><span><i style="background:var(--neg)"></i>Acima de ${lim} min</span></div>`;
+    <div class="legenda" style="margin-top:8px"><span><i style="background:var(--pos)"></i>Dentro da meta</span><span><i style="background:var(--neg)"></i>Acima de ${lim} min</span></div>`;
   $('#histo').querySelectorAll('.cl').forEach(el=>{const x=h[+el.dataset.i];el.onmousemove=e=>mostra(e,`<div class="t">${x.r} minutos</div>${lt(x.a>=lim?'var(--neg)':'var(--pos)','Esperas',fmt(x.n))}<div style="color:#C9A46A;font-size:11px;margin-top:4px">${pct(x.n,E.length)}% das esperas</div>`);el.onmouseleave=some;});
-  // por hora
   const hs=[];for(let i=7;i<=19;i++)hs.push({h:i,n:0,t:0});E.forEach(e=>{const x=hs.find(y=>y.h===e[1]);if(x){x.t++;if(e[4])x.n++;}});
   const mhh=Math.max(1,...hs.map(x=>x.n));
   $('#porHora').innerHTML=`<div class="colunas">${hs.map((x,i)=>`<div class="cl" data-i="${i}"><div style="height:${x.n/mhh*100}%;background:var(--neg);opacity:${x.n?1:.15};min-height:${x.t?2:0}px"></div></div>`).join('')}</div>
     <div class="eixo">${hs.map(x=>`<span>${x.h}h</span>`).join('')}</div>`;
   $('#porHora').querySelectorAll('.cl').forEach(el=>{const x=hs[+el.dataset.i];el.onmousemove=e=>mostra(e,`<div class="t">${x.h}h às ${x.h+1}h</div>${lt('var(--neg)','Acima de '+lim+' min',x.n)}${lt('#d9cfc2','Esperas na hora',x.t)}`);el.onmouseleave=some;});
-  // por atendente
-  const pa={};E.forEach(e=>{const p=pa[e[2]]||(pa[e[2]]={nome:e[2],v:[],ac:0,sr:0});p.v.push(e[3]);if(e[4])p.ac++;if(e[5])p.sr++;});
+  const pa={};E.forEach(e=>{const p=pa[e[2]]||(pa[e[2]]={nome:e[2],v:[],ac:0});p.v.push(e[3]);if(e[4])p.ac++;});
   const arr=Object.values(pa).sort((a,b)=>b.ac-a.ac||b.v.length-a.v.length);
-  $('#tabTempo').innerHTML=`<thead><tr><th class="e">Atendente</th><th>Esperas</th><th>Acima de ${lim} min</th><th>Mediana</th><th>Maior</th></tr></thead><tbody>${arr.map(p=>`<tr style="cursor:pointer" data-n="${esc(p.nome)}"><td class="e">${nomeCurto(p.nome)}</td><td>${fmt(p.v.length)}</td>
+  $('#tabTempo').innerHTML=`<thead><tr><th class="e">Atendente</th><th>Esperas</th><th>Acima de ${lim} min</th><th>Mediana</th><th>Maior</th></tr></thead><tbody>${arr.map(p=>`<tr class="clic" data-n="${esc(p.nome)}"><td class="e">${nomeCurto(p.nome)}</td><td>${fmt(p.v.length)}</td>
     <td><span class="pill ${p.ac?'Negativo':'Neutro'}">${fmt(p.ac)}</span> <small>${pct(p.ac,p.v.length)}%</small></td><td>${minTxt(mediana(p.v))}</td><td>${minTxt(Math.max(...p.v))}</td></tr>`).join('')}</tbody>`;
   $('#tabTempo').querySelectorAll('tr[data-n]').forEach(tr=>tr.onclick=()=>{quem=quem===tr.dataset.n?'':tr.dataset.n;desenha();});
-  // piores
   const pi=L.filter(a=>a.maior_espera_min!=null).sort((a,b)=>b.maior_espera_min-a.maior_espera_min).slice(0,15);
-  $('#piores').innerHTML=`<thead><tr><th class="e">Cliente / contato</th><th class="e">Atendente</th><th>Maior espera</th></tr></thead><tbody>${pi.map(a=>`<tr><td class="e">${a.contato||'—'}<br><small>${dataBR(a.dia).slice(0,5)} · ${String(a.hora).padStart(2,'0')}h${a.sem_resposta?' · <span class="tag r">sem resposta</span>':''}</small></td>
+  $('#piores').innerHTML=`<thead><tr><th class="e">Cliente / contato</th><th class="e">Atendente</th><th>Maior espera</th></tr></thead><tbody>${pi.map(a=>`<tr class="${a.categoria==='Negativo'?'clic':''}" data-id="${a.id}"><td class="e">${esc(a.contato)||'—'}<br><small>${dataBR(a.dia).slice(0,5)} · ${String(a.hora).padStart(2,'0')}h · <span class="pill ${a.categoria}">${a.categoria}</span>${semResp(a)?' <span class="tag r">sem resposta</span>':''}</small></td>
     <td class="e">${nomeCurto(a.atendente)}</td><td><b style="color:${a.maior_espera_min>lim?'var(--neg)':'inherit'}">${minTxt(a.maior_espera_min)}</b></td></tr>`).join('')}</tbody>`;
+  $('#piores').querySelectorAll('tr.clic').forEach(tr=>tr.onclick=()=>conversa(tr.dataset.id));
 }
 </script>
 </body>
